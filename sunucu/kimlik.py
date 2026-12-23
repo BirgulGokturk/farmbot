@@ -430,6 +430,28 @@ if __name__ == "__main__":
 
 # --- HTTP uçları ------------------------------------------------------
 
+def istek_adresi(istek: "Request") -> str:
+    """İsteği gerçekten yapan adres.
+
+    CLOUDFLARE TÜNELİNİN ARKASINDA `istek.client` CLOUDFLARE'İ GÖSTERİR —
+    daha doğrusu localhost'u, çünkü `cloudflared` sunucuya 127.0.0.1
+    üzerinden bağlanıyor. Giriş günlüğüne onu yazmak, "kim yaptı"
+    sorusunun cevabını tek bir sabit değere indirger ve denetim kaydını
+    işe yaramaz hâle getirir.
+
+    `CF-Connecting-IP` YALNIZ TÜNEL AÇIKKEN okunuyor (`CF_TUNEL=1`).
+    Başlık istemciden gelir ve doğrudan erişilebilen bir sunucuda
+    uydurulabilir; tünelin arkasındaysa uygulamaya yalnız `cloudflared`
+    ulaşabildiği için güvenilir. Bayrak olmadan okumak, kendi denetim
+    kaydımızı saldırgana yazdırmak olurdu.
+    """
+    if os.environ.get("CF_TUNEL") == "1":
+        basliktan = (istek.headers.get("cf-connecting-ip") or "").strip()
+        if basliktan:
+            return basliktan[:60]
+    return istek.client.host if istek.client else ""
+
+
 def _cerez_guvenli() -> bool:
     """`Secure` bayrağı. HTTPS olmadan açılırsa tarayıcı çerezi hiç
     göndermez ve panel açılmaz; o yüzden ortamdan geliyor. İnternete
@@ -455,7 +477,7 @@ def yonlendirici_kur():
         try:
             jeton = giris(str(govde.get("eposta", "")),
                           str(govde.get("parola", "")),
-                          istek.client.host if istek.client else "")
+                          istek_adresi(istek))
         except KimlikHatasi as hata:
             # 401 ve TEK tip mesaj: hangi alanın yanlış olduğu söylenmiyor.
             raise HTTPException(401, str(hata))
