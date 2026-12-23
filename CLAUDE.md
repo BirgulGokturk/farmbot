@@ -33,15 +33,31 @@ AI HAT'i ve iki kamerası var. Panel `http://<pi>:8000` adresinde.
 | Sulama, ekim, dikim alanları | `sunucu/sulama.py`, `ekim.py`, `dikim.py` |
 | Bitki kartının ek verisi, olay defteri | `sunucu/bitki.py` |
 | Zamanlanmış görevler (aralıklı iş) | `sunucu/zamanli.py` |
-| Panel kabuğu, kameralar, ayar kartları | `sunucu/static/app.js` |
+| Panel açılışı, `window.Panel` köprüsü, kalibrasyon tablosu | `sunucu/static/app.js` |
+| Panel ortak yardımcıları (`S`, `$`, `komutGonder`, `gunluk`) | `sunucu/static/panel-cekirdek.js` |
+| Yatak düzeni: noktalar, tepsi, ızgara, bölge, dikim | `sunucu/static/panel-yatak.js` |
+| Uçlar, tohum ucu, uç seçici servo, baş/göz tablosu | `sunucu/static/panel-uclar.js` |
+| Kamera seçimi, eğriler, geri alma, tanılar, dizi şeridi | `sunucu/static/panel-durum.js` |
+| Kamera sekmesi, yüzen kutular, canlı akış, Hailo | `sunucu/static/panel-kamera.js` |
+| Kamera ayar kartları, çözünürlük, denetimler | `sunucu/static/panel-kamera-ayar.js` |
+| Sulama hizalama, ekim onayı ve ayarları | `sunucu/static/panel-ekim.js` |
+| Ölçüm kanalları, jog, eksen penceresi | `sunucu/static/panel-olcum.js` |
+| Grafikler, düzleştirme, ölçüm kartları | `sunucu/static/panel-grafik.js` |
+| Servo testi, röleler, durum paketi, WebSocket | `sunucu/static/panel-makine.js` |
+| Düğme ve girdi bağlama (hepsi tek yerde) | `sunucu/static/panel-olaylar.js` |
 | Bitki kartları sekmesi | `sunucu/static/bitki.js` |
 | Zamanlanmış görevler bölümü | `sunucu/static/zamanli.js` |
 | 3B/2B sahne çekirdeği, katman sistemi | `sunucu/static/tarla.js` |
 | Makinenin geometrisi (portal, kızak, başlar) | `sunucu/static/makine.js` |
 | Sahnedeki her görsel katman | `sunucu/static/katmanlar/*.js` |
 
-`app.js` 5800, `main.py` 4000, `tarla.js` 2600 satır. **Baştan sona
-okuma** — `grep` ile yerini bul, sonra o aralığı oku.
+`main.py` 4000, `bahce.js` 6100, `oyun.js` 3200, `tarla.js` 2900 satır.
+**Baştan sona okuma** — `grep` ile yerini bul, sonra o aralığı oku.
+
+`panel-*.js` dosyaları eskiden tek bir 5.775 satırlık `app.js`ti. Klasik
+betik olarak duruyorlar, modül değil: üst düzey işlevler ortak global
+alanda ve birbirlerini doğrudan çağırıyor. Sıraları `index.html`te; yeni
+bir panel dosyası eklerken oraya da satır eklemek gerekiyor.
 
 ## Dokunulmayacaklar
 

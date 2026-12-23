@@ -141,10 +141,14 @@ Kapsam dışında kalanlar: dizi motoru, PLC'ye yazma sırası, koordinat
 dönüşümü ve panelin JavaScript tarafı. Sürekli tümleştirme (CI) de yok —
 testler elle çalıştırılıyor. **Sıradaki en büyük eksik bu.**
 
-**`sunucu/static/app.js` 5.711 satır.** 96 üst düzey fonksiyon ve 45
-değişken doğrudan global alanda. Panelin geri kalanı (`tarla.js`,
-`bahce.js`, `leke.js`) kapalı kalıpta yazılmış; `app.js` istisna ve asıl
-teknik borç orada. Bölünmesi gerekiyor.
+**Panelin tamamı ortak global alanda.** `app.js` 5.775 satırdı; konu
+başlıklarına göre on iki `panel-*.js` dosyasına bölündü (en büyüğü 980
+satır). Bölme içeriği değiştirmedi — parçaların birleşimi eski dosyayla
+birebir aynı. Ama dosyalar klasik betik olarak kaldı: 176 üst düzey tanım
+hâlâ ortak global alanda ve birbirini doğrudan çağırıyor. Panelin geri
+kalanı (`tarla.js`, `bahce.js`, `leke.js`) kapalı kalıpta yazılmış;
+`panel-*.js` istisna. ES modülüne çevirmek sıradaki adım — `ses.js`te
+pilotu yapıldı.
 
 **Frontend'de tip denetimi yok.** `ses.js` üzerinde bir pilot yapıldı (commit `f6c0c16`)
 (ES modülü + JSDoc + `tsc --noEmit`, derleme adımı olmadan); ölçüm
