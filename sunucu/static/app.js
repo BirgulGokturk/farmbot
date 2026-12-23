@@ -5678,6 +5678,36 @@ async function basla() {
   wsBagla();
 }
 
+/* Girişten sonra paneli ayağa kaldıran ortak kuyruk. */
+async function panelBasla() {
+  const yanit = await fetch("/api/durum");
+  if (!yanit.ok) return false;
+  const govde = await yanit.json();
+  await basla();
+  durumGuncelle(govde.durum);
+  kartlariGuncelle(govde.olcum);
+  return true;
+}
+
+/* HESAPLA GİRİŞ. Jeton artık URL'de taşınmıyor: sunucu HttpOnly çerez
+ * veriyor, tarayıcı onu kendiliğinden gönderiyor. Koddaki eski `jeton`
+ * parametreleri zararsız kalıntı — sunucu yok sayıyor ve geçiş bitince
+ * temizlenecekler. */
+async function hesapGiris(eposta, parola) {
+  const yanit = await fetch("/api/kimlik/giris", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ eposta, parola }),
+  });
+  if (!yanit.ok) {
+    let mesaj = "E-posta ya da parola hatalı";
+    try { mesaj = (await yanit.json()).detail || mesaj; } catch { /* boş */ }
+    return { ok: false, mesaj };
+  }
+  return { ok: await panelBasla(), mesaj: "Panel açılamadı" };
+}
+
+/* ESKİ TEK PAROLA. Hiç hesap açılmamış makinede duruyor. */
 async function girisDene(jeton) {
   const yanit = await fetch(`/api/durum?jeton=${encodeURIComponent(jeton)}`);
   if (yanit.status === 401) return false;
@@ -5691,21 +5721,39 @@ async function girisDene(jeton) {
 }
 
 (async function ilkAcilis() {
-  // Parola ayarlı mı? Ayarlı değilse hiç sormuyoruz.
-  const yanit = await fetch(`/api/durum?jeton=${encodeURIComponent(S.jeton)}`);
-  if (yanit.ok) {
-    const govde = await yanit.json();
-    await basla();
-    durumGuncelle(govde.durum);
-    kartlariGuncelle(govde.olcum);
-    return;
-  }
+  /* Önce jetonsuz deniyoruz: oturum çerezi varsa ya da parola hiç
+     kurulmamışsa giriş kutusunu hiç göstermeden açılıyor. */
+  if (await panelBasla()) return;
+
+  /* Eski jeton kayıtlıysa onu da bir deneyelim — hesap açılmamış
+     makinede kullanıcıyı boşuna parola yazdırmayalım. */
+  if (S.jeton && await girisDene(S.jeton)) return;
+
+  /* Hesap düzeni kurulmuş mu? Kurulmuşsa e-posta istiyoruz. */
+  let hesapVar = true;
+  try {
+    hesapVar = (await (await fetch("/api/kimlik/ben")).json()).hesap_var;
+  } catch { /* uç yoksa eski akış */ hesapVar = false; }
+
+  const epostaKutu = $("#eposta");
+  epostaKutu.classList.toggle("gizli", !hesapVar);
+  $("#giris-baslik").textContent = hesapVar ? "Panel girişi" : "Panel parolası";
   $("#giris").classList.add("acik");
+  (hesapVar ? epostaKutu : $("#parola")).focus();
+
   const dene = async () => {
-    const ok = await girisDene($("#parola").value);
-    if (ok) $("#giris").classList.remove("acik");
+    $("#giris-hata").textContent = "";
+    if (hesapVar) {
+      const s = await hesapGiris(epostaKutu.value.trim(), $("#parola").value);
+      if (s.ok) $("#giris").classList.remove("acik");
+      else $("#giris-hata").textContent = s.mesaj;
+      return;
+    }
+    if (await girisDene($("#parola").value)) $("#giris").classList.remove("acik");
     else $("#giris-hata").textContent = "Parola hatalı";
   };
   $("#giris-dugme").onclick = dene;
-  $("#parola").onkeydown = (o) => { if (o.key === "Enter") dene(); };
+  for (const k of [epostaKutu, $("#parola")]) {
+    k.onkeydown = (o) => { if (o.key === "Enter") dene(); };
+  }
 })();

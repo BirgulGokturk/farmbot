@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import contextvars
 import json
 import logging
 import math
@@ -25,7 +26,7 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -49,6 +50,7 @@ import noktalar
 import programlar
 import sulama
 import sulama_genel
+import kimlik
 import rapor
 import turler
 import zamanli
@@ -468,8 +470,13 @@ async def ws_ajan(ws: WebSocket, jeton: str = Query(default="")):
 # --------------------------------------------------------------------------- #
 @app.websocket("/ws/panel")
 async def ws_panel(ws: WebSocket, jeton: str = Query(default="")):
-    if PANEL_PAROLA and jeton != PANEL_PAROLA:
-        await ws.close(code=4401, reason="Gecersiz parola")
+    # WEBSOCKET ARA KATMANDAN GEÇMİYOR. `@app.middleware("http")` yalnız
+    # HTTP isteklerini sarıyor; buradaki çerezi kendimiz okumak zorundayız.
+    # Atlandığında panel açılıyor ama canlı akış kuruluyordu: ekranda
+    # "Sunucu bağlantısı yok" yazıp sebebi görünmüyordu.
+    if kimlik.oturum_coz(ws.cookies.get(kimlik.CEREZ_ADI, "")) is None \
+            and not _eski_jeton_gecerli(jeton):
+        await ws.close(code=4401, reason="Giris gerekli")
         return
 
     await ws.accept()
@@ -507,9 +514,67 @@ async def ws_panel(ws: WebSocket, jeton: str = Query(default="")):
 # --------------------------------------------------------------------------- #
 # REST
 # --------------------------------------------------------------------------- #
+#: İstek boyunca "bu isteği kim yapıyor" — ara katman dolduruyor.
+#:
+#: NEDEN ContextVar. `_parola_dogrula` 58 yerden çağrılıyor ve hepsine
+#: `Request` parametresi eklemek 58 dokunuş demekti; her biri bir hata
+#: fırsatı. Ara katman çerezi bir kez çözüyor, uçlar değişmeden kalıyor.
+_istek_kullanici: contextvars.ContextVar[dict[str, Any] | None] = \
+    contextvars.ContextVar("istek_kullanici", default=None)
+
+
+def istek_kullanici() -> dict[str, Any] | None:
+    """Bu isteği yapan kullanıcı — oturum yoksa None."""
+    return _istek_kullanici.get()
+
+
+@app.middleware("http")
+async def _oturum_ara_katmani(istek: Request, sonraki):
+    """Çerezi okur, kullanıcıyı bağlama koyar. Yetki denetimi BURADA
+    YAPILMIYOR: bu katman yalnız "kim" sorusunu cevaplıyor, "ne yapabilir"
+    sorusunu uçlar soruyor. İkisini karıştırmak, bir ucu eklemeyi unutunca
+    sessizce açık bırakmak olurdu."""
+    _istek_kullanici.set(kimlik.oturum_coz(istek.cookies.get(kimlik.CEREZ_ADI, "")))
+    return await sonraki(istek)
+
+
 def _parola_dogrula(jeton: str) -> None:
-    if PANEL_PAROLA and jeton != PANEL_PAROLA:
-        raise HTTPException(status_code=401, detail="Parola hatalı")
+    """Giriş yapılmış mı? Oturum çerezi önce, eski jeton yedek.
+
+    ESKİ JETON GEÇİŞ İÇİN DURUYOR. Hiç hesap açılmamış bir makinede
+    paneli kilitlemek, kurulumu yarıda kalmış bir Pi'yi erişilmez
+    bırakırdı. Hesap açıldığı anda jeton kapanıyor (`KIMLIK_ESKI_JETON=1`
+    ile açık tutulabiliyor; internete çıkmadan ÖNCE kapatılmalı).
+    """
+    if istek_kullanici() is not None:
+        return
+    if _eski_jeton_gecerli(jeton):
+        return
+    raise HTTPException(status_code=401, detail="Giriş gerekli")
+
+
+def _eski_jeton_gecerli(jeton: str) -> bool:
+    if not PANEL_PAROLA:
+        return not kimlik.hesap_var_mi()     # parola hiç kurulmamış makine
+    if jeton != PANEL_PAROLA:
+        return False
+    if os.environ.get("KIMLIK_ESKI_JETON") == "1":
+        return True
+    return not kimlik.hesap_var_mi()
+
+
+def _rol_dogrula(en_az: str, ne_icin: str = "bu işlem") -> None:
+    """Rol yetmiyorsa 403. Eski jetonla gelen istek OPERATÖR sayılıyor:
+    geçiş döneminde panel çalışmaya devam etsin diye. Hesap açılınca eski
+    jeton zaten geçersiz oluyor, yani bu kapı kendiliğinden kapanıyor."""
+    kul = istek_kullanici()
+    if kul is None:
+        return                                # eski jeton — geçiş dönemi
+    if not kimlik.yetkili_mi(kul, en_az):
+        raise HTTPException(
+            status_code=403,
+            detail=f"{ne_icin} için '{en_az}' yetkisi gerekiyor; "
+                   f"hesabınız '{kul.get('rol')}'.")
 
 
 @app.get("/api/durum")
@@ -530,6 +595,10 @@ async def api_komut(govde: dict[str, Any], jeton: str = Query(default="")):
     ad = str(govde.get("ad", ""))
     if ad not in IZINLI_KOMUTLAR:
         raise HTTPException(status_code=400, detail=f"Bilinmeyen komut: {ad}")
+    # MAKİNEYİ SÜREN KOMUT OPERATÖR İSTİYOR. Hangi komutun hangi rolü
+    # istediği `kimlik.py`de; listeyi burada tutmak, komut eklendiğinde
+    # iki yeri birden güncellemek demekti.
+    _rol_dogrula(kimlik.komut_rolu(ad), f"'{ad}' komutu")
     arg = govde.get("arg") or {}
     if not isinstance(arg, dict):
         raise HTTPException(status_code=400, detail="arg bir nesne olmalı")
@@ -890,6 +959,8 @@ def _sira_gunluk_metni(bilgi: dict[str, Any], is_adi: str) -> str:
 @app.post("/api/toplu")
 async def api_toplu(govde: dict[str, Any], jeton: str = Query(default="")):
     _parola_dogrula(jeton)
+    # Toplu işlem her zaman makineyi hareket ettiriyor (sula, gez, ölç).
+    _rol_dogrula("operator", "toplu işlem")
     islem = str(govde.get("islem", ""))
     adlar = [str(a) for a in (govde.get("noktalar") or []) if str(a).strip()]
     if not adlar:
@@ -4311,6 +4382,7 @@ async def _zamanli_yayinla() -> None:
     await merkez.yayinla({"tip": "zamanli", "zamanli": zamanli.goruntu()})
 
 
+app.include_router(kimlik.yonlendirici_kur())
 app.include_router(zamanli.yonlendirici_kur(_parola_dogrula))
 app.include_router(rapor.yonlendirici_kur(
     _parola_dogrula, _bahce_veri, lambda: (merkez.durum(), merkez.son_olcum)))

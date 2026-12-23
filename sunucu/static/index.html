@@ -38,10 +38,12 @@
 </defs></svg>
 
 
-<!-- Panel parolası ayarlıysa önce bu ekran gelir -->
+<!-- Giriş ekranı. E-posta satırı HESAP VARSA görünüyor; hesap açılmamış
+     bir makinede eski tek-parola akışı sürüyor ve kurulum kilitlenmiyor. -->
 <div id="giris">
   <div class="kart">
-    <h3>Panel parolası</h3>
+    <h3 id="giris-baslik">Panel girişi</h3>
+    <input type="email" id="eposta" placeholder="E-posta" autocomplete="username">
     <input type="password" id="parola" placeholder="Parola" autocomplete="current-password">
     <div class="satir-16">
       <button class="dugme birincil" id="giris-dugme">Gir</button>
