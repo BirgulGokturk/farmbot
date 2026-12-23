@@ -105,29 +105,38 @@ cloudflared tunnel create filiz && cloudflared tunnel list
 
 ## 4. Yapılandırma
 
+Tünel kimliğini elle yapıştırmak yerine `cloudflared`'in kendi çıktısından
+okutuyoruz — iki yere aynı UUID'yi doğru yazmak gereksiz bir hata fırsatı:
+
 ```bash
-mkdir -p ~/.cloudflared && cat > ~/.cloudflared/config.yml <<'YAPI'
-# Tunel kimligini `cloudflared tunnel list` veriyor.
-tunnel: BURAYA-TUNEL-KIMLIGI
-credentials-file: /home/batupi/.cloudflared/BURAYA-TUNEL-KIMLIGI.json
+KIMLIK="$(cloudflared tunnel list --output json | python3 -c 'import json,sys; print(next(t["id"] for t in json.load(sys.stdin) if t["name"]=="filiz"))')" && mkdir -p ~/.cloudflared && cat > ~/.cloudflared/config.yml <<YAPI
+tunnel: $KIMLIK
+credentials-file: $HOME/.cloudflared/$KIMLIK.json
 
 ingress:
   # Panel. Sunucu 127.0.0.1'de dinliyor; cloudflared ona oradan baglaniyor,
-  # yani uygulama disaridan dogrudan erisilebilir DEGIL.
+  # yani uygulama disaridan DOGRUDAN erisilebilir degil.
   - hostname: panel.filizrobot.com
     service: http://127.0.0.1:8000
-  # Eslesmeyen her sey reddediliyor. Bu satir ZORUNLU ve sondaki yakalayici:
-  # olmazsa cloudflared baslamaz.
+  # Eslesmeyen her sey reddediliyor. Bu son satir ZORUNLU: olmazsa
+  # cloudflared hic baslamaz.
   - service: http_status:404
 YAPI
-echo "config.yml yazildi — tunel kimligini elle degistirmeyi unutma"
+echo "--- config.yml ---"; cat ~/.cloudflared/config.yml
 ```
 
-İki yerdeki `BURAYA-TUNEL-KIMLIGI` yazısını gerçek UUID ile değiştir.
-
 **Neden `panel.` alt alanı:** kök alan (`filizrobot.com`) ileride ürün
-tanıtım sitesine kalsın. BİGG ekinde ve cihaz etiketinde o adres
-görünecek.
+tanıtım sitesine kalsın. BİGG ekinde ve cihaz etiketinde o adres görünecek.
+
+### Yapılandırmayı servis kurmadan önce doğrula
+
+```bash
+cloudflared tunnel ingress validate && cloudflared tunnel ingress rule https://panel.filizrobot.com
+```
+
+İlki kuralların geçerli olduğunu söylüyor, ikincisi o adresin hangi
+kurala düştüğünü gösteriyor — `http://127.0.0.1:8000` çıkmalı. Burada
+hata varsa servis kurmadan düzeltmek, sonra günlük okumaktan kolay.
 
 ### DNS kaydını oluştur
 
@@ -138,16 +147,33 @@ cloudflared tunnel route dns filiz panel.filizrobot.com
 ### Servis olarak kur
 
 ```bash
-sudo cloudflared service install && sudo systemctl enable --now cloudflared && sleep 5 && systemctl is-active cloudflared && journalctl -u cloudflared -n 10 --no-pager
+sudo cloudflared service install && sudo systemctl enable --now cloudflared && sleep 5 && systemctl is-active cloudflared && journalctl -u cloudflared -n 15 --no-pager
 ```
 
----
+`service install` yapılandırmayı `/etc/cloudflared/config.yml`e kopyalıyor.
+Kopyalandığını teyit et — eski bir dosya kalmışsa servis onu okur ve
+değişikliklerin hiç etkisi olmaz:
+
+```bash
+sudo cat /etc/cloudflared/config.yml 2>/dev/null | head -4 || echo "(kopyalanmamis — ev dizinindeki config kullaniliyor olabilir)"
+```
 
 ## 5. Doğrulama
+
+Önce yerelden: tünel bir yana, sunucunun kendisi ayakta mı?
+
+```bash
+curl -s -o /dev/null -w "yerel: %{http_code}\n" http://127.0.0.1:8000/saglik
+```
+
+Sonra dışarıdan:
 
 ```bash
 curl -s -o /dev/null -w "panel: %{http_code}\n" https://panel.filizrobot.com/saglik; curl -s https://panel.filizrobot.com/api/kimlik/ben
 ```
+
+Yerel 200 ama dışarısı değilse sorun tünelde; ikisi de değilse sorun
+sunucuda. Bu ayrım, günlüğe bakmadan önce nereye bakacağını söylüyor.
 
 `saglik: 200` ve `{"kullanici":null,"hesap_var":true}` beklenen çıktı —
 yani sayfa açılıyor ama giriş yapılmamış.
