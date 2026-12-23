@@ -1041,6 +1041,10 @@ class Ajan:
             if ad == "dizi_durdur":
                 return {"ok": True, "mesaj": await asyncio.to_thread(self.dizi.durdur)}
 
+            if ad == "dizi_hata_temizle":
+                return {"ok": True,
+                        "mesaj": await asyncio.to_thread(self.dizi.hata_temizle)}
+
             if ad == "hiz":
                 mm_s = float(arg.get("mm_s", 20))
                 mesaj = await asyncio.to_thread(self.plc.hiz_ayarla, mm_s)

@@ -299,3 +299,25 @@ class Dizi:
     def durdur(self) -> str:
         self.durum["hata"] = self.durum["hata"] or "operatör durdurdu"
         return self.plc.dur()
+
+    def hata_temizle(self) -> str:
+        """Son hata kaydını siler. Diziyi başlatmıyor, durdurmuyor.
+
+        NEDEN GEREKLİ. `durum["hata"]` yalnız YENİ bir dizi başlayınca
+        temizleniyordu (bkz. `_isci`), başka hiçbir yol yoktu. Paneldeki
+        uyarı şeridi bu yüzden kalıcı oluyor ve ajan yeniden başlatılmadan
+        gitmiyordu. Üstelik `durdur()` hatayı temizlemiyor, BOŞSA yazıyor —
+        yani durdurmak, silinemeyen bir uyarı üretiyordu.
+
+        ÇALIŞAN DİZİYİ ETKİLEMİYOR. Dizi sürerken hata zaten boş; sürmeyen
+        bir dizinin geçmiş hatasını silmek hiçbir şeyi serbest
+        bırakmıyor — `acil_temizle`den farkı bu, o mandalı açıp hareketi
+        yeniden mümkün kılıyor. Olay defterindeki kayıt da duruyor, yani
+        bilgi kaybolmuyor, yalnız uyarı kapanıyor.
+        """
+        if self.durum["calisiyor"]:
+            return "Dizi sürüyor — temizlenecek bir uyarı yok"
+        if not self.durum["hata"]:
+            return "Zaten temiz"
+        self.durum["hata"] = ""
+        return "Dizi uyarısı temizlendi"

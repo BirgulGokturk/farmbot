@@ -338,6 +338,11 @@ IZLEYICI_KOMUTLARI = {
     "kamera_cihazlar", "kamera_denetimleri", "kamera_kipleri",
     # Hareket üretmiyor: kare çözümlemesi ve ön denetim.
     "nokta_denetle", "leke_bul",
+    # Geçmiş bir uyarının kaydını silmek hiçbir şeyi serbest bırakmıyor —
+    # `acil_temizle`den farkı bu, o mandalı açıp hareketi yeniden mümkün
+    # kılıyor. Bildirimi kapatmayı yetkiye bağlamak, ekranda duran uyarıyı
+    # görüp kapatamayan bir izleyici bırakırdı.
+    "dizi_hata_temizle",
 }
 
 

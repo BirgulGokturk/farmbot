@@ -95,7 +95,10 @@ IZINLI_KOMUTLAR = {
     "goz_isaretle",  # {"ad":"s1","dolu":false,"tohum":"marul"} — tohumluk gözü
     "nokta_denetle", # {"noktalar":[{x,y,z}…]}      — yasak bölge + sınır ÖN kontrolü
     "dizi_baslat",   # {"ad":…,"adimlar":[…],"tekrar":1} — çözülmüş adımlarla
-    "dizi_durdur",   # {}
+    "dizi_durdur",
+    "dizi_hata_temizle",  # {} — panelde kalan uyari seridini kapatir. Diziyi
+                     #   baslatmiyor, durdurmuyor; yalnizca gecmis hatanin
+                     #   kaydini siler (olay defterinde kalmaya devam eder).   # {}
     "kamera",        # {"kamera":"uc","acik": true|false, "aralik_sn": 3600}
     "kamera_kaydet", # {"kameralar":[{ad,etiket,hareketli,cihaz_adi,genislik,…}]}
     "kamera_cihazlar",  # {} — sistemdeki /dev/video* düğümleri ve adları

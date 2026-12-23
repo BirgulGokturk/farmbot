@@ -281,8 +281,43 @@ def test_rapor():
     dogru("bağlantım yok" in kapali, "makine bağlı değilse yazılıyor")
 
 
+# --- dizi uyarısı ------------------------------------------------------
+
+def test_dizi():
+    import dizi as dizi_mod
+
+    class SahtePLC:
+        hiz = 20.0
+        def dur(self):
+            return "durduruldu"
+
+    # `Dizi.__init__` PLC ve ayar istiyor; burada sınanan şey durum
+    # sözlüğünün mantığı, kurulum değil.
+    d = dizi_mod.Dizi.__new__(dizi_mod.Dizi)
+    d.plc = SahtePLC()
+    d.durum = {"calisiyor": False, "ad": "sulama", "adim": 88, "toplam": 150,
+               "aciklama": "", "hata": "", "tekrar": 1, "tur": 1}
+
+    esit(d.hata_temizle(), "Zaten temiz", "hata yokken temizlemeye gerek yok")
+
+    # DURDURMAK HATA YAZIYOR. Bu kasıtlı (kayıt kalsın) ama temizlenebilir
+    # olmalı; eskiden tek çıkış yolu ajanı yeniden başlatmaktı.
+    d.durdur()
+    esit(d.durum["hata"], "operatör durdurdu", "durdurmak hata kaydı bırakıyor")
+    d.hata_temizle()
+    esit(d.durum["hata"], "", "uyarı temizlenebiliyor")
+
+    # SÜREN DİZİNİN UYARISI SİLİNMİYOR: çalışırken hata zaten olmamalı,
+    # varsa da gizlemek yanlış olurdu.
+    d.durum["calisiyor"] = True
+    d.durum["hata"] = "bir sorun"
+    d.hata_temizle()
+    esit(d.durum["hata"], "bir sorun", "süren dizide uyarı korunuyor")
+
+
 GRUPLAR = {
     "kosul": test_kosul,
+    "dizi": test_dizi,
     "bolge": test_bolge,
     "nem": test_nem,
     "kimlik": test_kimlik,

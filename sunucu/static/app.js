@@ -1729,8 +1729,23 @@ function diziGuncelle(d) {
            <div class="adim-cubuk"><i style="width:${oran}%"></i></div>`
         : "") +
       (d.hata ? `<div class="rozet-uyari" style="display:block;margin-top:8px">
+                   <button type="button" id="dizi-hata-kapat" title="uyarıyı kapat"
+                           aria-label="uyarıyı kapat"
+                           style="float:right;background:none;border:0;color:inherit;
+                                  cursor:pointer;font-size:15px;line-height:1;
+                                  padding:0 2px">×</button>
                    ✕ Dizi ${d.adim}. adımda durdu: ${kacisli(d.hata)}</div>` : "");
     bant.classList.remove("gizli");
+    /* ŞERİT KAPATILABİLİR OLDU. Hata yalnız YENİ bir dizi başlayınca
+       temizleniyordu; o güne kadar uyarı ekranda kalıyor ve ajan yeniden
+       başlatılmadan gitmiyordu. Üstelik "Diziyi durdur" hatayı yazıyor,
+       yani durdurmak silinemeyen bir uyarı üretiyordu.
+
+       KAPATMA AJANA GİDİYOR, yalnız gizlemiyor: durum paketi saniyede bir
+       geliyor ve yerel olarak gizlenen şerit bir sonraki pakette geri
+       gelirdi. */
+    const kapat = $("#dizi-hata-kapat");
+    if (kapat) kapat.onclick = () => komutGonder("dizi_hata_temizle", {});
   } else {
     bant.classList.add("gizli");
   }
