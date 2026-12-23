@@ -74,89 +74,83 @@ sudo sed -i '/^KIMLIK_ESKI_JETON=/d' ~/farmbot/sunucu/ortam; sudo systemctl rest
 
 ---
 
-## 3. cloudflared kurulumu
+## 3. Tüneli Cloudflare panelinde oluştur
 
-```bash
-curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null && echo "deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main" | sudo tee /etc/apt/sources.list.d/cloudflared.list >/dev/null && sudo apt update && sudo apt install -y cloudflared && cloudflared --version
-```
+**Bu bölüm Pi'de değil, tarayıcıda yapılıyor.** Tünel iki türlü kurulabilir:
+yapılandırma Pi'de bir dosyada (yerel yönetilen) ya da Cloudflare panelinde
+(uzaktan yönetilen). Burada **uzaktan yönetilen** seçiliyor, iki sebeple:
 
-Depo olarak ekleniyor ki `unattended-upgrades` onu da güncelleyebilsin —
-ağ bileşenlerinin güncel kalması önemli.
+- Pi'de yapılacak iş tek bir komuta iniyor. Yerel yöntem `cloudflared tunnel
+  login` ile tarayıcıda yetkilendirme istiyor; başsız bir Pi'de bu, ekrana
+  düşen adresi başka bir cihaza taşımak demek.
+- Rota değiştirmek (yeni alt alan, farklı port) Pi'ye hiç girmeden
+  yapılabiliyor. Uzaktan erişim tek noktaya bağlı kalmıyor.
 
-### Hesaba bağla
+Bedeli: yapılandırma artık depoda görünmüyor, Cloudflare panelinde duruyor.
+Bu dosya onun yerine geçiyor — panelde ne ayarlandıysa aşağıda yazıyor.
 
-```bash
-cloudflared tunnel login
-```
+### 3a. Tüneli oluştur
 
-Ekrana bir adres yazıyor. Onu tarayıcıda aç, Cloudflare hesabına gir ve
-`filizrobot.com` için yetki ver. Sertifika `~/.cloudflared/cert.pem`'e
-iniyor.
+Cloudflare panelinde **Networking → Tunnels → Create a tunnel**. Ad: `filiz`.
 
-### Tüneli oluştur
+İşletim sistemi olarak **Debian / arm64** seç. Panel sana jetonu içinde
+gömülü **tek bir kurulum komutu** veriyor — onu kopyala. Pi'de çalıştırılacak
+tek şey bu.
 
-```bash
-cloudflared tunnel create filiz && cloudflared tunnel list
-```
+> Komutu buraya yazmıyorum: içinde hesabına özel bir jeton var ve bu dosya
+> depoda duruyor. Panelden kopyala, Pi'ye yapıştır.
 
-Çıktıdaki **tünel kimliğini** (UUID) not et.
+### 3b. Rotayı tanımla
 
----
+Aynı tünelin **Routes** sekmesi → **Add route** → **Published application**:
 
-## 4. Yapılandırma
-
-Tünel kimliğini elle yapıştırmak yerine `cloudflared`'in kendi çıktısından
-okutuyoruz — iki yere aynı UUID'yi doğru yazmak gereksiz bir hata fırsatı:
-
-```bash
-KIMLIK="$(cloudflared tunnel list --output json | python3 -c 'import json,sys; print(next(t["id"] for t in json.load(sys.stdin) if t["name"]=="filiz"))')" && mkdir -p ~/.cloudflared && cat > ~/.cloudflared/config.yml <<YAPI
-tunnel: $KIMLIK
-credentials-file: $HOME/.cloudflared/$KIMLIK.json
-
-ingress:
-  # Panel. Sunucu 127.0.0.1'de dinliyor; cloudflared ona oradan baglaniyor,
-  # yani uygulama disaridan DOGRUDAN erisilebilir degil.
-  - hostname: panel.filizrobot.com
-    service: http://127.0.0.1:8000
-  # Eslesmeyen her sey reddediliyor. Bu son satir ZORUNLU: olmazsa
-  # cloudflared hic baslamaz.
-  - service: http_status:404
-YAPI
-echo "--- config.yml ---"; cat ~/.cloudflared/config.yml
-```
+| alan | değer |
+|---|---|
+| Subdomain | `panel` |
+| Domain | `filizrobot.com` |
+| Service URL | `http://localhost:8000` |
 
 **Neden `panel.` alt alanı:** kök alan (`filizrobot.com`) ileride ürün
 tanıtım sitesine kalsın. BİGG ekinde ve cihaz etiketinde o adres görünecek.
 
-### Yapılandırmayı servis kurmadan önce doğrula
+**Neden `localhost`:** sunucu yalnız makinenin kendi üstünde dinliyor;
+`cloudflared` ona oradan bağlanıyor. Yani uygulama dışarıdan DOĞRUDAN
+erişilebilir değil — tek kapı tünel.
+
+DNS kaydı bu adımda oluşuyor. Oluşmadıysa **DNS → Records** altında
+`panel` adında bir CNAME görünmeli; yoksa elle eklenir.
+
+---
+
+## 4. Pi'de tek komut
+
+**Önce 2. bölümün bittiğinden emin ol.** Bu komut tüneli AÇIYOR; hesaplar
+açılmamışsa panel internete tek paylaşılan parolayla çıkmış olur. Sıra
+önemli: önce hesaplar, sonra tünel.
+
+3a'da kopyaladığın komutu Pi'de çalıştır. `cloudflared`'i kuruyor, jetonu
+yazıyor ve servisi başlatıyor.
+
+Ardından çalıştığını doğrula:
 
 ```bash
-cloudflared tunnel ingress validate && cloudflared tunnel ingress rule https://panel.filizrobot.com
+systemctl is-active cloudflared && sudo systemctl enable cloudflared && journalctl -u cloudflared -n 15 --no-pager
 ```
 
-İlki kuralların geçerli olduğunu söylüyor, ikincisi o adresin hangi
-kurala düştüğünü gösteriyor — `http://127.0.0.1:8000` çıkmalı. Burada
-hata varsa servis kurmadan düzeltmek, sonra günlük okumaktan kolay.
+`enable` ayrıca veriliyor çünkü kurulum komutu servisi başlatıyor ama her
+açılışta başlamasını garanti etmiyor; Pi elektrik kesintisinden sonra
+kendi başına dönmeli.
 
-### DNS kaydını oluştur
+### Giden bağlantı engelliyse
+
+Tünel Pi'den Cloudflare'e **7844** portundan çıkıyor. Ağda kısıtlayıcı bir
+güvenlik duvarı varsa önce bunu dene:
 
 ```bash
-cloudflared tunnel route dns filiz panel.filizrobot.com
+nc -zv region1.v2.argotunnel.com 7844 || echo "7844 KAPALI — ag yoneticisine sor"
 ```
 
-### Servis olarak kur
-
-```bash
-sudo cloudflared service install && sudo systemctl enable --now cloudflared && sleep 5 && systemctl is-active cloudflared && journalctl -u cloudflared -n 15 --no-pager
-```
-
-`service install` yapılandırmayı `/etc/cloudflared/config.yml`e kopyalıyor.
-Kopyalandığını teyit et — eski bir dosya kalmışsa servis onu okur ve
-değişikliklerin hiç etkisi olmaz:
-
-```bash
-sudo cat /etc/cloudflared/config.yml 2>/dev/null | head -4 || echo "(kopyalanmamis — ev dizinindeki config kullaniliyor olabilir)"
-```
+---
 
 ## 5. Doğrulama
 
@@ -209,11 +203,23 @@ dakika.
 
 ## 7. Geri alma
 
-Tünel sorun çıkarırsa:
+Tünel sorun çıkarırsa iki yol var.
+
+**Pi'ye erişimin varsa:**
 
 ```bash
 sudo systemctl stop cloudflared && sudo systemctl disable cloudflared
 ```
 
-Panel yerel ağdan ve Tailscale'den erişilebilir olmaya devam ediyor.
-Alan adı ve DNS kaydı dursun — yeniden başlatmak tek komut.
+**Pi'ye erişimin yoksa** — uzaktan yönetilen tünelin asıl kazancı bu:
+Cloudflare panelinde **Networking → Tunnels → filiz → Routes** altından
+rotayı sil. Adres saniyeler içinde kapanır; Pi'de hiçbir şey yapmana gerek
+kalmaz. Acil bir durumda (panel internete açıkken bir açık fark edildi
+gibi) kapatmanın en hızlı yolu budur.
+
+Panel yerel ağdan erişilebilir olmaya devam ediyor. Alan adı ve DNS kaydı
+dursun — geri açmak rotayı yeniden eklemekten ibaret.
+
+> Pi'de Tailscale de kuruluydu ama 25 Ağustos'tan beri bağlanmıyor; yedek
+> erişim yolu sayma. SSH'ın kalıcı açık olduğundan emin ol:
+> `sudo systemctl enable --now ssh`
