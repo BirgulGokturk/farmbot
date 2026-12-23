@@ -129,12 +129,17 @@ bilinçli: yanlış olduğu belli olmayan sayı en kötü çıktı.
 
 Bu bölüm yardım istediğimiz yer.
 
-**Otomatik test yok.** `goru_kalib/test_sentetik.py` ve
-`tepe_kalibrasyon/test_sentetik.py` dışında test yok, CI yok. Doğrulama
-bugün söz dizimi denetimi (`python -c "import ast..."`, `node --check`) ve
-elle deneme ile yapılıyor. Donanıma bağlı kodun testi zor ama PLC ve
-Arduino katmanları taklit edilerek dizi mantığı, bölge denetimi ve
-koordinat dönüşümü test edilebilir. **Bizce en büyük eksik bu.**
+**Test kapsamı dar, CI yok.** `testler.py` donanımsız karar mantığını
+sınıyor — koşul çözümleyici (yasak bölgenin ne zaman geçilebileceği),
+bölge doğrulama, nem yüzdesi, kimlik ve roller, sabah raporu metni; 68
+doğrulama, bağımlılık gerektirmiyor (`python3 testler.py`). Takımın
+gerçekten hata yakaladığı mutasyon denemesiyle gösterildi: `komut_rolu`
+her komutu serbest bırakacak şekilde bozulduğunda 4, nem kırpması
+kaldırıldığında 9 doğrulama düştü.
+
+Kapsam dışında kalanlar: dizi motoru, PLC'ye yazma sırası, koordinat
+dönüşümü ve panelin JavaScript tarafı. Sürekli tümleştirme (CI) de yok —
+testler elle çalıştırılıyor. **Sıradaki en büyük eksik bu.**
 
 **`sunucu/static/app.js` 5.711 satır.** 96 üst düzey fonksiyon ve 45
 değişken doğrudan global alanda. Panelin geri kalanı (`tarla.js`,
