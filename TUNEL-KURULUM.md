@@ -31,37 +31,33 @@ zaten mümkün olmuyor. HTTPS sertifikası da kendiliğinden geliyor.
 
 ---
 
-## 2. Güvenlik ayarları — TÜNELDEN ÖNCE
+## 2. Hesaplar — TÜNELDEN ÖNCE
 
 ### 2a. Hesaplar açılmış olmalı
 
 ```bash
-cd ~/farmbot/sunucu && set -a && . ./ortam && set +a && python3 kimlik.py liste
+cd ~/farmbot/sunucu && set -a && . ./ortam && set +a && .venv/bin/python kimlik.py liste
 ```
 
 Liste boşsa panel hâlâ eski tek parolayla açılıyor demektir ve internete
 çıkmaya hazır değil. En az bir **yönetici** hesabı olmalı:
 
 ```bash
-cd ~/farmbot/sunucu && set -a && . ./ortam && set +a && python3 kimlik.py ekle birgul@filizrobot.com --rol yonetici
+cd ~/farmbot/sunucu && set -a && . ./ortam && set +a && .venv/bin/python kimlik.py ekle birgul@filizrobot.com --rol yonetici
 ```
 
-### 2b. Ortam değişkenleri
+### 2b. Girişin çalıştığını DOĞRULA
 
-`sunucu/ortam` dosyasına üç satır ekleniyor:
+Hesap açıldı; gerçekten girilebildiğini internete çıkmadan önce gör.
+Yerel ağdan `http://<pi>:8000` adresini aç ve e-posta + parolayla gir.
 
-```bash
-printf '%s\n' 'KIMLIK_GUVENLI_CEREZ=1' 'CF_TUNEL=1' | sudo tee -a ~/farmbot/sunucu/ortam >/dev/null && sudo grep -c . ~/farmbot/sunucu/ortam
-```
+Çalışmıyorsa burada dur. Panelin girişini internete açtıktan sonra ilk kez
+denemek, bozuksa güvensiz bir geri adıma zorlar.
 
-- **`KIMLIK_GUVENLI_CEREZ=1`** — oturum çerezine `Secure` bayrağı koyuyor,
-  yani çerez yalnız HTTPS üzerinden gidiyor. Tünelden önce açılırsa panel
-  düz HTTP'de açılmaz; o yüzden tam bu adımda.
-- **`CF_TUNEL=1`** — giriş günlüğüne gerçek istemci adresini yazdırıyor
-  (`CF-Connecting-IP`). Olmadan bütün girişler `127.0.0.1` görünür ve
-  denetim kaydı işe yaramaz hâle gelir. Bayrak tünel dışında bilerek
-  kapalı: başlık istemciden gelir ve doğrudan erişilebilen bir sunucuda
-  uydurulabilir.
+> `Secure` çerez bayrağı (`KIMLIK_GUVENLI_CEREZ=1`) bilerek HENÜZ
+> açılmıyor: açılsaydı çerez yalnız HTTPS'te gönderilir ve bu doğrulamayı
+> düz HTTP üzerinden yapamazdın. Tünel kurulduktan sonra, 5. bölümde
+> açılıyor.
 
 ### 2c. Eski jeton kapanmış olmalı
 
@@ -152,7 +148,29 @@ nc -zv region1.v2.argotunnel.com 7844 || echo "7844 KAPALI — ag yoneticisine s
 
 ---
 
-## 5. Doğrulama
+## 5. Güvenlik bayraklarını aç ve doğrula
+
+Tünel ayakta. Şimdi iki bayrak açılıyor — **bu sırada olmalarının sebebi**
+ikisinin de HTTPS gerektirmesi:
+
+```bash
+printf '%s\n' 'KIMLIK_GUVENLI_CEREZ=1' 'CF_TUNEL=1' | sudo tee -a ~/farmbot/sunucu/ortam >/dev/null && sudo systemctl restart farmbot-sunucu && sleep 3 && systemctl is-active farmbot-sunucu
+```
+
+- **`KIMLIK_GUVENLI_CEREZ=1`** — oturum çerezine `Secure` bayrağı koyuyor,
+  yani çerez yalnız HTTPS üzerinden gidiyor. Bundan sonra panele düz
+  HTTP ile (`http://<pi>:8000`) girilemez; yerel erişim gerekirse bu
+  satırı geçici olarak silmek gerekiyor.
+- **`CF_TUNEL=1`** — giriş günlüğüne gerçek istemci adresini yazdırıyor
+  (`CF-Connecting-IP`). Olmadan bütün girişler `127.0.0.1` görünür ve
+  denetim kaydı işe yaramaz hâle gelir. Bayrak tünel dışında bilerek
+  kapalı: başlık istemciden gelir ve doğrudan erişilebilen bir sunucuda
+  uydurulabilir.
+
+Yeniden başlattıktan sonra `https://panel.filizrobot.com` üzerinden tekrar
+gir ve oturumun açık kaldığını gör.
+
+## 6. Doğrulama
 
 Önce yerelden: tünel bir yana, sunucunun kendisi ayakta mı?
 
@@ -185,7 +203,7 @@ eksiktir.
 
 ---
 
-## 6. İkinci katman (önerilir)
+## 7. İkinci katman (önerilir)
 
 **Cloudflare Access**, panele ulaşmadan önce e-posta doğrulaması
 istiyor — 50 kullanıcıya kadar ücretsiz. Uygulamadaki hesap düzeninin
@@ -201,7 +219,7 @@ dakika.
 
 ---
 
-## 7. Geri alma
+## 8. Geri alma
 
 Tünel sorun çıkarırsa iki yol var.
 
