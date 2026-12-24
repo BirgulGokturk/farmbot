@@ -42,6 +42,16 @@ body.bahce-acik .bh { border-radius: 0; }
    alsın (sahne gizli olduğu için yer zaten boş). */
 @media (max-width: 900px) {
   body.bahce-acik .yuzen.sol { flex: 1 1 auto; min-height: 0; width: auto; }
+
+  /* BAHÇE TAM EKRAN KALIYOR. `stil.css` 900 px altında kabuğu normal
+     akışa bırakıyor (`#uygulama { height: auto }`) — sayfanın kayabilmesi
+     için doğru. Ama bahçe tam ekran bir görünüm ve yukarıdaki
+     `#sayfa-bahce { height: 100% }` dayanacak bir yükseklik bulamayınca
+     çöküyor: 375 × 812 px'lik telefonda kabuk 375 px'de kalıyor ve
+     altında 437 px siyah boşluk açılıyor — ölçüldü.
+     `dvh`, tarayıcı çubuğu gizlenip açılırken de doğru yüksekliği
+     veriyor; `vh` telefonda adres çubuğunun boyunu sayamıyor. */
+  body.bahce-acik #uygulama { height: 100dvh; overflow: hidden; }
 }
 
 /* ------------------------------------------------- ekran tamamen tarlaya
