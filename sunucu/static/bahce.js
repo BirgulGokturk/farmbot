@@ -145,7 +145,13 @@ window.Bahce = (function () {
     balonlar: [], parcalar: [], bulutlar: null,
     toz: [], ari: null, mesaj: "", mesajT: 0,
     notlar: {}, hatalar: [],
-    olcum: { kare: 0, sure: 0, enUzun: 0 }
+    /* `dprTavan` ÖLÇÜME GÖRE DEĞİŞİYOR — bkz. `cozunurlukGozet`.
+       3'ten başlıyor: telefonların çoğu 3x ekran ve tavan 2'de
+       kalınca tuval 2x çizilip tarayıcı tarafından 3x'e
+       BÜYÜTÜLÜYORDU; bahçedeki her şey, bitki emojileri dahil,
+       1,5 kat büyütülmüş bir görüntüydü. `son` ortanca almak
+       için duruyor: tek bir takılma ortalamayı bozuyor. */
+    olcum: { kare: 0, sure: 0, enUzun: 0, son: [], dprTavan: 3, kisildi: false }
   };
 
   /* ==================================================================== *
@@ -1372,7 +1378,37 @@ window.Bahce = (function () {
     var ms = performance.now() - b0;
     S.olcum.kare++; S.olcum.sure += ms;
     if (ms > S.olcum.enUzun) S.olcum.enUzun = ms;
+    cozunurlukGozet(ms);
     if (canliMi()) S.dongu = requestAnimationFrame(kare);
+  }
+
+  /* ÇÖZÜNÜRLÜK KENDİNİ GERİ ÇEKİYOR.
+   *
+   * Tuval 3x arkaplanla çizilince piksel sayısı 2x'e göre 2,25 KAT
+   * oluyor. Çim ve tahta önceden çizilip saklandığı için kare başına
+   * maliyet çoğunlukla birleştirme, ama zayıf bir telefonda bu bile
+   * bütçeyi aşabilir. Aşarsa özellik kaldırılmıyor, ÖLÇÜYE GÖRE
+   * kısılıyor — `tarla.js`teki `cozunurlukGozet` ile aynı kalıp.
+   *
+   * Eşik 40 ms: bahçe 20 kare/sn hedefliyor, yani kare başına 50 ms
+   * bütçe var; çizimin tek başına 40 ms'yi geçmesi hedefin tutmadığı
+   * anlamına geliyor. Ortanca alınıyor çünkü tek bir takılma (sekme
+   * açılışı, ilk doku üretimi) ortalamayı kaldırıp sahneyi boş yere
+   * düşürüyordu. Bir kez kısılıyor: `kisildi` ile gidip gelme önleniyor. */
+  function cozunurlukGozet(ms) {
+    var o = S.olcum;
+    if (o.kisildi || o.dprTavan <= 2) return;
+    o.son.push(ms);
+    if (o.son.length < 24) return;
+    if (o.son.length > 24) o.son.shift();
+    var sirali = o.son.slice().sort(function (a, b) { return a - b; });
+    var ortanca = sirali[sirali.length >> 1];
+    if (ortanca <= 40) return;
+    o.kisildi = true;
+    o.dprTavan = 2;
+    olcuKur();
+    gunluk("Bahçe yavaş çiziliyor (kare " + ortanca.toFixed(0)
+           + " ms) — çözünürlük düşürüldü", "uyari");
   }
 
   var sahneCiz = guvenli("sahne", function (dt) {
@@ -1550,7 +1586,7 @@ window.Bahce = (function () {
     var r = kok.getBoundingClientRect();
     var en = Math.max(240, Math.round(r.width));
     var boy = Math.max(200, Math.round(r.height));
-    var dpr = kis(window.devicePixelRatio || 1, 1, 2);
+    var dpr = kis(window.devicePixelRatio || 1, 1, S.olcum.dprTavan);
     if (en === S.en && boy === S.boy && dpr === S.olcek) return;
     S.en = en; S.boy = boy; S.olcek = dpr;
     S.tuval.width = Math.round(en * dpr);
