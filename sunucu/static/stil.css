@@ -207,6 +207,24 @@ header {
 /* DURUM IŞIKLARI — metin yok, nokta var. Dört rozet dört kelimeyle çubuğun
    yarısını yiyordu ve hepsi aynı görsel ağırlıktaydı; ışık ancak bozulduğunda
    dikkat çekmeli. Ad, üstüne gelince çıkıyor. */
+/* DAR EKRANDA TASMA KORUMASI. Bir bağlantı koptuğunda o rozet adını
+   açıyor (bkz. `.isik.kopuk .ad`) ve şerit 191 px'e çıkıyor; "Aç" ve
+   "Acil durdurma" ile birlikte ihtiyaç 386 px oluyor. 375 px'lik bir
+   telefonda `.ust-sag`ın elinde 318 px var — 68 px eksik. `.ust-sag`
+   `justify-content: flex-end` olduğu için taşan kısım SOLA akıyor ve
+   sola taşma kaydırma üretmediği için ekran dışında ULAŞILAMAZ kalıyor:
+   acil durdurma düğmesi yerindeydi ama durum rozetleri yoktu.
+
+   `min-width: 0` olmadan esnek öğeler içeriklerinden dar olamıyor; bu
+   zincir olmadan `text-overflow` hiç devreye girmiyor. Düzen 443 px'in
+   altında kırılıyordu; artık kırılmıyor, ad kısalıyor. */
+.ust-sag, .isiklar, .isik { min-width: 0; }
+.isik .ad {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .isiklar { display: flex; align-items: center; gap: var(--b2); }
 .isik {
   position: relative;
@@ -271,7 +289,19 @@ header {
 .acil-dugme { white-space: nowrap; font-weight: 600; flex: none; height: 30px; padding: 0 var(--b3); }
 
 /* --------------------------------------------------------------- sekmeler */
-nav.sekmeler { display: flex; gap: 0; flex: none; }
+/* `safe center` — ORTALA AMA TASARSA BASA DUS.
+   Duz `center` ile sekmeler (578 px) serite (375 px telefonda 359 px)
+   sigmayinca tasma iki yana ESIT dagiliyordu ve soldaki yari kaybolan
+   yerdeydi: tarayicilar negatif alana kaydirmiyor, yani "Bahce" sekmesi
+   telefonda HIC acilamiyordu. `scrollWidth` de 469 diye yanlis
+   okunuyordu, gercek icerik 578.
+
+   Olculdu (375 px, bes adim):
+     center       Bahce sol -102, basa kaydir -> yine -102 (ULASILAMAZ)
+     safe center  Bahce sol    8, basa kaydir ->      8 (ulasiliyor),
+                  sona kaydir -> "Ayarlar" sag 367 (ekran 375) */
+nav.sekmeler { display: flex; gap: 0; flex: none; justify-content: center; }
+nav.sekmeler { justify-content: safe center; }
 nav.sekmeler button {
   background: none;
   border: none;
@@ -1333,7 +1363,11 @@ table.veri td { color: var(--metin-2); }
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
+    /* `safe`: sigarsa ortalar, TASARSA basa duser. Duz `center` tasmayi
+       iki yana esit dagitiyordu ve sol yari kaydirilamadigi icin "Bahce"
+       sekmesi telefonda hic acilamiyordu — bkz. taban kuraldaki olcum. */
     justify-content: center;
+    justify-content: safe center;
   }
   nav.sekmeler::-webkit-scrollbar { display: none; }
 }
@@ -2700,6 +2734,16 @@ body.kamera-sekmesi .toplu-cubuk { display: none; }
   /* Tablo kendi içinde kayıyor (`overflow: auto` zaten var); telefonda
      yüksekliği de kısalıyor, 320 px ekranın yarısından çok. */
   .tablo-kutu { max-height: 220px; }
+
+  /* KOPUK ROZETİN ADI KALIYOR ama kırpılıyor. 720 px bloğundaki karar
+     "kopuk ışığın adı telefonda da dursun" diyor ve doğru; sorun adın
+     kendisi değil, ŞERİDİ TAŞIRMASIydı: 123 px'lik yazı üst şeridi
+     68 px aşırıyor, `flex-end` yüzünden taşan kısım sola akıyor ve
+     sola taşma kaydırılamadığı için rozetlerin ÜÇÜ DE ekran dışında
+     kalıyordu — ne ad görünüyordu ne nokta. Taban kuraldaki
+     `min-width: 0` + `text-overflow` zinciriyle ad şeride sığacak
+     kadar kısalıyor; nokta ve acil durdurma her zaman yerinde. */
+  .isik .ad { max-width: 11ch; }
 }
 
 /* PROKSİMİTE LAMBALARI — Sür sekmesi.
