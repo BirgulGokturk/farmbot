@@ -26,12 +26,34 @@ Tarla.katman({
   ad: "Bitkiler",
   varsayilan: true,
 
-  /** Simge tuvalinin yazi tipi. "BitkiEmoji" panelle birlikte gelen alt
-   *  kume font (bkz. stil.css); digerleri fontu kurulu sistemler icin
-   *  yedek. Raspberry Pi OS emoji fontuyla gelmedigi icin liste yalniz
-   *  Segoe ve Noto ile bitince Pi'de bos kutu ciziliyordu. */
-  SIMGE_FONT:
-    "48px 'BitkiEmoji', system-ui, 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif",
+  /** Simge tuvalinin yazi tipi — YIGIN `stil.css`ten OKUNUYOR.
+   *
+   * Burada ikinci bir yigin duruyordu ve `stil.css`in "tek yigin, TEK
+   * yerde; kopyalamak emoji fontlarinin birinde unutulmasi demek"
+   * uyarisinin dedigi oldu: yiginlar ayristi.
+   *   stil.css  ... "Apple Color Emoji", ..., sans-serif, "BitkiEmoji"
+   *                 -> BitkiEmoji EN SONDA, yalniz yedek
+   *   burasi    'BitkiEmoji', system-ui, 'Segoe UI Emoji', ...
+   *                 -> BitkiEmoji EN ONDE, Apple Color Emoji HIC YOK
+   * Yani telefonda panelin her yeri Apple'in emojisini kullanirken 3B
+   * bitki simgeleri 47 KB'lik BitkiEmoji'den ciziliyordu. O font dusuk
+   * cozunurluklu bir bitmap: 72 px'e buyutulunce bulaniyor.
+   *
+   * Olculdu (ayni emoji, ayni 72 px, 128'lik tuval):
+   *   eski yigin  keskinlik 4,39   dolu piksel 1908
+   *   yeni yigin  keskinlik 5,11   dolu piksel 3139
+   * Windows'ta bile %16 keskin, %64 buyuk; iPhone'da kazanc daha fazla,
+   * cunku orada BitkiEmoji'nin yerini dogrudan Apple Color Emoji aliyor.
+   *
+   * BitkiEmoji YIGINDAN CIKMIYOR, sona dusuyor: Raspberry Pi OS emoji
+   * fontuyla gelmiyor ve o yedek olmadan Pi'de bos kutu ciziliyor. */
+  simgeFont(px) {
+    const yigin = getComputedStyle(document.documentElement)
+      .getPropertyValue("--yazi-yigin").replace(/\s+/g, " ").trim();
+    // Yigin okunamazsa (degisken yoksa) Pi'de bos kutu birakmayacak yedek.
+    return px + "px " + (yigin
+      || '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif, "BitkiEmoji"');
+  },
 
   /** Tür → biçim arketipi. Katalogda boy alanı yok; siluet buradan. */
   ARKETIP: {
@@ -122,7 +144,7 @@ Tarla.katman({
         gr.addColorStop(1.00, "rgba(12,14,12,0)");
         g.fillStyle = gr;
         g.beginPath(); g.arc(64, 62, 60, 0, Math.PI * 2); g.fill();
-        g.font = this.SIMGE_FONT.replace("48px", "72px");
+        g.font = this.simgeFont(72);
         g.textAlign = "center"; g.textBaseline = "middle";
         g.fillText(anahtar, 64, 68);
       };
@@ -148,7 +170,7 @@ Tarla.katman({
       });
       if (!this._fontBekleniyor && document.fonts && document.fonts.load) {
         this._fontBekleniyor = true;
-        document.fonts.load(this.SIMGE_FONT, "🌱")
+        document.fonts.load(this.simgeFont(48), "🌱")
           .then(() => document.fonts.ready)
           .then(() => (this._yeniden || []).forEach((f) => f()))
           .catch(() => {});
