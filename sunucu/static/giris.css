@@ -31,7 +31,7 @@
   position: relative; align-self: center; justify-self: end;
   width: min(380px, 100% - 48px); margin: 32px clamp(24px, 9vw, 168px) 32px 24px;
 }
-.giris-marka { text-shadow: 0 1px 22px rgba(0, 0, 0, .55); transition: opacity .9s ease, letter-spacing 1.3s cubic-bezier(.2, .7, .2, 1); }
+.giris-marka { text-shadow: 0 1px 22px rgba(0, 0, 0, .55); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
 .giris-ad { margin: 0; font-size: clamp(44px, 5vw, 64px); font-weight: 300; line-height: 1; letter-spacing: .10em; }
 .giris-slogan { margin: 12px 0 28px; font-size: 18px; line-height: 1.4; color: rgba(255, 255, 255, .92); transition: opacity .9s ease .35s; }
 #giris.film .giris-marka, #giris.film .giris-slogan { opacity: 0; }
@@ -86,6 +86,8 @@
   .giris-perde { background: linear-gradient(180deg, rgba(12, 13, 12, .12) 25%, rgba(12, 13, 12, .74) 70%); }
   .giris-icerik { align-self: end; justify-self: center; margin: 38vh 24px calc(24px + env(safe-area-inset-bottom)); }
   .giris-slogan { margin: 8px 0 18px; }
+  /* Filmde yazı koyu toprağın üstünde; form gelirken yerine çıkıyor. */
+  #giris.film .giris-marka { transform: translateY(16vh); }
 }
 /* Yan tutulmuş telefon: yükseklik az, marka küçülüyor. */
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {

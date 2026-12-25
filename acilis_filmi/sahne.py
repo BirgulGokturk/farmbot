@@ -19,6 +19,7 @@ ap.add_argument("--ornek", type=int, default=96)
 ap.add_argument("--cikti", default="kareler/deneme.png")
 ap.add_argument("--kaydet", default="")
 ap.add_argument("--giris", default="", help="yatay | dikey: giriş ekranının arka planı")
+ap.add_argument("--dikey", action="store_true", help="telefon için 9:16 çekim")
 ap.add_argument("--film", default="", help="ilk-son kare, orn. 0-45; verilirse hareketli")
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -671,6 +672,17 @@ def canlandir(n, pay=0):
         else:
             kam_poz(ara((HX + .052, HY - .205, .053), (HX + .030, HY - .170, .049), yum(t, -.25, 1)), ara((HX + .026, HY, .047), (HX + .019, HY, .045), t), ara(.211, .172, yum(t, -.25, 1)))
             r = (HY, HX, .055)
+        if A.dikey:
+            # Telefonlar 9:16'dan da dar (9:19,5): kenarlardan ~%18 kırpılıyor,
+            # özne ortada ve iki yanda boşlukla tutuluyor. Lazer, ışık ve robot
+            # hareketi yatayla aynı; yalnız kamera değişiyor.
+            if A.kare == 2:
+                kam_poz(ara((-1.02, -2.32, .40), (-.55, -1.40, .26), u), ara((.03, 0, .27), (.0, 0, .21), u), ara(2.45, 1.34, u))
+                S.camera.data.lens = ara(27., 29., u); anahtar(S.camera.data, f, "lens")
+            elif A.kare == 4:
+                kam_poz(ara((-.42, -.86, .33), (-.33, -.76, .27), t), ara((.0, -.10, .12), (.0, -.10, .095), t), ara(.78, .67, t))
+            else:                                       # filiz üst yarıda: yazı altına geliyor
+                kam_poz(ara((HX + .030, HY - .222, .050), (HX + .014, HY - .188, .046), yum(t, -.25, 1)), ara((HX + .002, HY, .021), (HX, HY, .017), t), ara(.222, .187, yum(t, -.25, 1)))
         anahtar(S.camera, f, "location", "rotation_euler"); anahtar(S.camera.data, f, "dof.focus_distance")
         robot_poz(*ROBOT, *r)
         for ad, y in (("portal", "location"), ("kizak", "location"), ("ucKafa", "location"), ("sutun", "location"), ("sutun", "scale")):
@@ -719,7 +731,7 @@ C.use_denoising = True; C.denoiser = "OPENIMAGEDENOISE"
 C.max_bounces = 10; C.transmission_bounces = 8; C.volume_bounces = 0
 C.sample_clamp_indirect = 6; C.caustics_refractive = False; C.caustics_reflective = False
 S.render.resolution_x, S.render.resolution_y = 1920, 1080
-if A.giris == "dikey": S.render.resolution_x, S.render.resolution_y = 1080, 1920
+if A.dikey or A.giris == "dikey": S.render.resolution_x, S.render.resolution_y = 1080, 1920
 S.render.resolution_percentage = A.olcek
 S.view_settings.view_transform = "AgX"
 S.view_settings.use_white_balance = True          # gün doğumu sıcaklığı
@@ -738,7 +750,7 @@ if A.film:
     S.render.fps = 24; S.render.use_persistent_data = True
     S.render.use_motion_blur = True; S.render.motion_blur_shutter = .5
     b, e = (int(v) for v in A.film.split("-"))
-    S.render.use_overwrite = A.olcek < 100        # final yarıda kesilirse kaldığı yerden sürsün
+    S.render.use_overwrite = not A.cikti.startswith("final")        # final yarıda kesilirse kaldığı yerden sürsün
     S.frame_start, S.frame_end = b, min(e, UZUNLUK + PAY - 1)
     bpy.ops.render.render(animation=True)
 else:

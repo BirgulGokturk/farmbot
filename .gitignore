@@ -53,6 +53,8 @@ tepe_kalibrasyon/.ortam/
 
 # Acilis filminin ara kareleri: yuzlerce MB, betiklerden yeniden uretiliyor.
 acilis_filmi/final/
+acilis_filmi/final-dikey/
+acilis_filmi/final_dikey.py
 acilis_filmi/taslak/
 acilis_filmi/kurgu/
 acilis_filmi/kareler/
