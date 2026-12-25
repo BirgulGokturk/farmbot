@@ -1,0 +1,2242 @@
+{
+ "w": 0.535,
+ "d": 0.63,
+ "rayY": 0.52,
+ "altY": -0.034,
+ "ustY": 0.032,
+ "parcalar": [
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.02,
+    "height": 0.245,
+    "depth": 0.02,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    -0.0875,
+    -0.315,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.0202,
+    "height": 0.24009999999999998,
+    "depth": 0.0044,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    -0.0875,
+    -0.315,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.013999999999999999,
+    "radiusBottom": 0.013999999999999999,
+    "height": 0.012,
+    "radialSegments": 12,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    -0.204,
+    -0.315,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.06,
+    "height": 0.01,
+    "depth": 0.06,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    0.020000000000000004,
+    -0.315,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.02,
+    "height": 0.245,
+    "depth": 0.02,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    -0.0875,
+    -0.315,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.0202,
+    "height": 0.24009999999999998,
+    "depth": 0.0044,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    -0.0875,
+    -0.315,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.013999999999999999,
+    "radiusBottom": 0.013999999999999999,
+    "height": 0.012,
+    "radialSegments": 12,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    -0.204,
+    -0.315,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.06,
+    "height": 0.01,
+    "depth": 0.06,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    0.020000000000000004,
+    -0.315,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.02,
+    "height": 0.245,
+    "depth": 0.02,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    -0.0875,
+    0.315,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.0202,
+    "height": 0.24009999999999998,
+    "depth": 0.0044,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    -0.0875,
+    0.315,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.013999999999999999,
+    "radiusBottom": 0.013999999999999999,
+    "height": 0.012,
+    "radialSegments": 12,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    -0.204,
+    0.315,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.06,
+    "height": 0.01,
+    "depth": 0.06,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    0.020000000000000004,
+    0.315,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.02,
+    "height": 0.245,
+    "depth": 0.02,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    -0.0875,
+    0.315,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.0202,
+    "height": 0.24009999999999998,
+    "depth": 0.0044,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    -0.0875,
+    0.315,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.013999999999999999,
+    "radiusBottom": 0.013999999999999999,
+    "height": 0.012,
+    "radialSegments": 12,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    -0.204,
+    0.315,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.06,
+    "height": 0.01,
+    "depth": 0.06,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    0.020000000000000004,
+    0.315,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.535,
+    "height": 0.02,
+    "depth": 0.02,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.035,
+    -0.315,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.5243,
+    "height": 0.0044,
+    "depth": 0.0202,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.035,
+    -0.315,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.535,
+    "height": 0.02,
+    "depth": 0.02,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.035,
+    0.315,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.5243,
+    "height": 0.0044,
+    "depth": 0.0202,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.035,
+    0.315,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.04,
+    "height": 0.02,
+    "depth": 0.63,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    0.035,
+    0,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.0088,
+    "height": 0.0202,
+    "depth": 0.6174,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    0.035,
+    0,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.04,
+    "height": 0.02,
+    "depth": 0.63,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    0.035,
+    0,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.0088,
+    "height": 0.0202,
+    "depth": 0.6174,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    0.035,
+    0,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.547,
+    "height": 0.222,
+    "depth": 0.006,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.09899999999999999,
+    -0.318,
+    1
+   ],
+   "renk": [
+    0.3231432091022285,
+    0.36625259558833256,
+    0.4178850708380236
+   ],
+   "metal": 0.05,
+   "puruz": 0.35,
+   "opaklik": 0.45
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.547,
+    "height": 0.222,
+    "depth": 0.006,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.09899999999999999,
+    0.318,
+    1
+   ],
+   "renk": [
+    0.3231432091022285,
+    0.36625259558833256,
+    0.4178850708380236
+   ],
+   "metal": 0.05,
+   "puruz": 0.35,
+   "opaklik": 0.45
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.006,
+    "height": 0.222,
+    "depth": 0.642,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2705,
+    -0.09899999999999999,
+    0,
+    1
+   ],
+   "renk": [
+    0.3231432091022285,
+    0.36625259558833256,
+    0.4178850708380236
+   ],
+   "metal": 0.05,
+   "puruz": 0.35,
+   "opaklik": 0.45
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.006,
+    "height": 0.222,
+    "depth": 0.642,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2705,
+    -0.09899999999999999,
+    0,
+    1
+   ],
+   "renk": [
+    0.3231432091022285,
+    0.36625259558833256,
+    0.4178850708380236
+   ],
+   "metal": 0.05,
+   "puruz": 0.35,
+   "opaklik": 0.45
+  },
+  {
+   "bolum": "sabit",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.535,
+    "height": 0.206,
+    "depth": 0.63,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.107,
+    0,
+    1
+   ],
+   "renk": [
+    0.04231141061442144,
+    0.02732089163382382,
+    0.015996293361446288
+   ],
+   "metal": 0,
+   "puruz": 1,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.02,
+    "height": 0.485,
+    "depth": 0.02,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    0.27749999999999997,
+    0,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.0202,
+    "height": 0.4753,
+    "depth": 0.0044,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    0.27749999999999997,
+    0,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.024,
+    "height": 0.008,
+    "depth": 0.064,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0.7071067811865475,
+    0.7071067811865476,
+    0,
+    0,
+    -0.7071067811865476,
+    0.7071067811865475,
+    0,
+    -0.2675,
+    0.12229999999999999,
+    0.027999999999999997,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.032,
+    "height": 0.027999999999999997,
+    "depth": 0.068,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2675,
+    0.047,
+    0,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.012,
+    "radiusBottom": 0.012,
+    "height": 0.01,
+    "radialSegments": 16,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    2.220446049250313e-16,
+    1,
+    0,
+    0,
+    -1,
+    2.220446049250313e-16,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2495,
+    0.047,
+    -0.022000000000000002,
+    1
+   ],
+   "renk": [
+    0.004776953478513362,
+    0.005605391621829108,
+    0.0069954101845983935
+   ],
+   "metal": 0.15,
+   "puruz": 0.85,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.012,
+    "radiusBottom": 0.012,
+    "height": 0.01,
+    "radialSegments": 16,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    2.220446049250313e-16,
+    1,
+    0,
+    0,
+    -1,
+    2.220446049250313e-16,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.2495,
+    0.047,
+    0.022000000000000002,
+    1
+   ],
+   "renk": [
+    0.004776953478513362,
+    0.005605391621829108,
+    0.0069954101845983935
+   ],
+   "metal": 0.15,
+   "puruz": 0.85,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.02,
+    "height": 0.485,
+    "depth": 0.02,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    0.27749999999999997,
+    0,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.0202,
+    "height": 0.4753,
+    "depth": 0.0044,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    0.27749999999999997,
+    0,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.024,
+    "height": 0.008,
+    "depth": 0.064,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0.7071067811865475,
+    0.7071067811865476,
+    0,
+    0,
+    -0.7071067811865476,
+    0.7071067811865475,
+    0,
+    0.2675,
+    0.12229999999999999,
+    0.027999999999999997,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.032,
+    "height": 0.027999999999999997,
+    "depth": 0.068,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.2675,
+    0.047,
+    0,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.012,
+    "radiusBottom": 0.012,
+    "height": 0.01,
+    "radialSegments": 16,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    2.220446049250313e-16,
+    1,
+    0,
+    0,
+    -1,
+    2.220446049250313e-16,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.28550000000000003,
+    0.047,
+    -0.022000000000000002,
+    1
+   ],
+   "renk": [
+    0.004776953478513362,
+    0.005605391621829108,
+    0.0069954101845983935
+   ],
+   "metal": 0.15,
+   "puruz": 0.85,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.012,
+    "radiusBottom": 0.012,
+    "height": 0.01,
+    "radialSegments": 16,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    2.220446049250313e-16,
+    1,
+    0,
+    0,
+    -1,
+    2.220446049250313e-16,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.28550000000000003,
+    0.047,
+    0.022000000000000002,
+    1
+   ],
+   "renk": [
+    0.004776953478513362,
+    0.005605391621829108,
+    0.0069954101845983935
+   ],
+   "metal": 0.15,
+   "puruz": 0.85,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.5750000000000001,
+    "height": 0.04,
+    "depth": 0.02,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.52,
+    0,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.5635,
+    "height": 0.0088,
+    "depth": 0.0202,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.52,
+    0,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.042,
+    "height": 0.042,
+    "depth": 0.048,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.3115,
+    0.52,
+    0,
+    1
+   ],
+   "renk": [
+    0.008568125615105716,
+    0.009134058699157796,
+    0.010960094003125918
+   ],
+   "metal": 0.18,
+   "puruz": 0.92,
+   "opaklik": 1
+  },
+  {
+   "bolum": "portal",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.003,
+    "radiusBottom": 0.003,
+    "height": 0.013999999999999999,
+    "radialSegments": 12,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2.220446049250313e-16,
+    1,
+    0,
+    0,
+    -1,
+    2.220446049250313e-16,
+    0,
+    -0.3115,
+    0.52,
+    0.03,
+    1
+   ],
+   "renk": [
+    0.76052450467022,
+    0.7912979403281551,
+    0.8227857543924378
+   ],
+   "metal": 0.95,
+   "puruz": 0.14,
+   "opaklik": 1
+  },
+  {
+   "bolum": "kizak",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.044000000000000004,
+    "height": 0.06,
+    "depth": 0.052000000000000005,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.034,
+    0.52,
+    0,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "kizak",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.012,
+    "radiusBottom": 0.012,
+    "height": 0.01,
+    "radialSegments": 16,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    2.220446049250313e-16,
+    1,
+    0,
+    0,
+    -1,
+    2.220446049250313e-16,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.008,
+    0.538,
+    0,
+    1
+   ],
+   "renk": [
+    0.004776953478513362,
+    0.005605391621829108,
+    0.0069954101845983935
+   ],
+   "metal": 0.15,
+   "puruz": 0.85,
+   "opaklik": 1
+  },
+  {
+   "bolum": "kizak",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.012,
+    "radiusBottom": 0.012,
+    "height": 0.01,
+    "radialSegments": 16,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    2.220446049250313e-16,
+    1,
+    0,
+    0,
+    -1,
+    2.220446049250313e-16,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.008,
+    0.502,
+    0,
+    1
+   ],
+   "renk": [
+    0.004776953478513362,
+    0.005605391621829108,
+    0.0069954101845983935
+   ],
+   "metal": 0.15,
+   "puruz": 0.85,
+   "opaklik": 1
+  },
+  {
+   "bolum": "kizak",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.052000000000000005,
+    "height": 0.068,
+    "depth": 0.048,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.508,
+    0,
+    1
+   ],
+   "renk": [
+    0.033104766565152086,
+    0.038204371589236,
+    0.04518620437910499
+   ],
+   "metal": 0.55,
+   "puruz": 0.62,
+   "opaklik": 1
+  },
+  {
+   "bolum": "kizak",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.042,
+    "height": 0.042,
+    "depth": 0.048,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2.220446049250313e-16,
+    1,
+    0,
+    0,
+    -1,
+    2.220446049250313e-16,
+    0,
+    0,
+    0.558,
+    0,
+    1
+   ],
+   "renk": [
+    0.008568125615105716,
+    0.009134058699157796,
+    0.010960094003125918
+   ],
+   "metal": 0.18,
+   "puruz": 0.92,
+   "opaklik": 1
+  },
+  {
+   "bolum": "kizak",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.003,
+    "radiusBottom": 0.003,
+    "height": 0.013999999999999999,
+    "radialSegments": 12,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    4.440892098500626e-16,
+    0,
+    0,
+    -4.440892098500626e-16,
+    -1,
+    0,
+    0,
+    0.528,
+    6.661338147750939e-18,
+    1
+   ],
+   "renk": [
+    0.76052450467022,
+    0.7912979403281551,
+    0.8227857543924378
+   ],
+   "metal": 0.95,
+   "puruz": 0.14,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sutun",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.02,
+    "height": 1,
+    "depth": 0.02,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "renk": [
+    0.45641102317066595,
+    0.43415363616478553,
+    0.3813260114221238
+   ],
+   "metal": 0.84,
+   "puruz": 0.34,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sutun",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.0202,
+    "height": 0.98,
+    "depth": 0.0044,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "renk": [
+    0.2746773120495699,
+    0.25818285291079235,
+    0.21586050010324417
+   ],
+   "metal": 0.7,
+   "puruz": 0.66,
+   "opaklik": 1
+  },
+  {
+   "bolum": "sutun",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.0032,
+    "radiusBottom": 0.0032,
+    "height": 1,
+    "radialSegments": 10,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -0.024,
+    0,
+    0,
+    1
+   ],
+   "renk": [
+    0.76052450467022,
+    0.7912979403281551,
+    0.8227857543924378
+   ],
+   "metal": 0.95,
+   "puruz": 0.14,
+   "opaklik": 1
+  },
+  {
+   "bolum": "ucKafa",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.022000000000000002,
+    "height": 0.01,
+    "depth": 0.022000000000000002,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.005,
+    0,
+    1
+   ],
+   "renk": [
+    0.012983032338510335,
+    0.015208514418949472,
+    0.01764195448412081
+   ],
+   "metal": 0.04,
+   "puruz": 0.72,
+   "opaklik": 1
+  },
+  {
+   "bolum": "ucKafa",
+   "tur": "BoxGeometry",
+   "olcu": {
+    "width": 0.024,
+    "height": 0.032,
+    "depth": 0.024,
+    "widthSegments": 1,
+    "heightSegments": 1,
+    "depthSegments": 1
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.016,
+    0,
+    1
+   ],
+   "renk": [
+    0.012983032338510335,
+    0.015208514418949472,
+    0.01764195448412081
+   ],
+   "metal": 0.04,
+   "puruz": 0.72,
+   "opaklik": 1
+  },
+  {
+   "bolum": "ucKafa",
+   "tur": "CylinderGeometry",
+   "olcu": {
+    "radiusTop": 0.0044,
+    "radiusBottom": 0.0044,
+    "height": 0.01536,
+    "radialSegments": 12,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.01768,
+    0,
+    1
+   ],
+   "renk": [
+    0.01680737574872402,
+    0.02028856305209031,
+    0.023153366173251363
+   ],
+   "metal": 0.25,
+   "puruz": 0.6,
+   "opaklik": 1
+  },
+  {
+   "bolum": "ucKafa",
+   "tur": "ConeGeometry",
+   "olcu": {
+    "radius": 0.003608,
+    "height": 0.00864,
+    "radialSegments": 12,
+    "heightSegments": 1,
+    "openEnded": false,
+    "thetaStart": 0,
+    "thetaLength": 6.283185307179586
+   },
+   "matris": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    1.2246467991473532e-16,
+    0,
+    0,
+    -1.2246467991473532e-16,
+    -1,
+    0,
+    0,
+    -0.029679999999999998,
+    0,
+    1
+   ],
+   "renk": [
+    0.01680737574872402,
+    0.02028856305209031,
+    0.023153366173251363
+   ],
+   "metal": 0.25,
+   "puruz": 0.6,
+   "opaklik": 1
+  }
+ ]
+}

@@ -230,6 +230,10 @@ async function surumYaz() {
 /* -------------------------------------------------------------------- açılış */
 async function basla() {
   $("#uygulama").classList.remove("gizli");
+  /* Giriş ekranı BURADA kapanıyor, açılış bitince değil: aşağıdaki adımlar
+     saniyeler sürebiliyor ya da hata verebiliyor; durdurma düğmesinin üstü
+     o sırada örtülü kalmasın. */
+  if (window.Giris) window.Giris.kapat();
   surumYaz();
   // Grafik kurulumu patlarsa (kütüphane yüklenmediyse) kontrol sayfası yine
   // çalışsın: makineyi durdurabilmek, grafik görebilmekten önce gelir.
@@ -323,25 +327,35 @@ async function girisDene(jeton) {
     hesapVar = (await (await fetch("/api/kimlik/ben")).json()).hesap_var;
   } catch { /* uç yoksa eski akış */ hesapVar = false; }
 
-  const epostaKutu = $("#eposta");
-  epostaKutu.classList.toggle("gizli", !hesapVar);
+  const epostaKutu = $("#eposta"), dugme = $("#giris-dugme");
+  $("#eposta-alan").classList.toggle("gizli", !hesapVar);
   $("#giris-baslik").textContent = hesapVar ? "Panel girişi" : "Panel parolası";
-  $("#giris").classList.add("acik");
-  (hesapVar ? epostaKutu : $("#parola")).focus();
 
   const dene = async () => {
-    $("#giris-hata").textContent = "";
-    if (hesapVar) {
-      const s = await hesapGiris(epostaKutu.value.trim(), $("#parola").value);
-      if (s.ok) $("#giris").classList.remove("acik");
-      else $("#giris-hata").textContent = s.mesaj;
-      return;
+    if (dugme.disabled) return;                  // çift dokunuş iki giriş yollamasın
+    const hata = $("#giris-hata");
+    hata.textContent = "";
+    dugme.disabled = true;
+    dugme.textContent = "Açılıyor…";
+    try {
+      const s = hesapVar
+        ? await hesapGiris(epostaKutu.value.trim(), $("#parola").value)
+        : { ok: await girisDene($("#parola").value), mesaj: "Parola hatalı" };
+      if (s.ok) window.Giris.kapat();
+      else hata.textContent = s.mesaj;
+    } catch (h) {
+      console.error("Giriş tamamlanamadı", h);
+      hata.textContent = "Sunucuya ulaşılamadı. Bağlantıyı denetleyip yeniden deneyin.";
+    } finally {
+      dugme.disabled = false;
+      dugme.textContent = "Giriş yap";
     }
-    if (await girisDene($("#parola").value)) $("#giris").classList.remove("acik");
-    else $("#giris-hata").textContent = "Parola hatalı";
   };
-  $("#giris-dugme").onclick = dene;
-  for (const k of [epostaKutu, $("#parola")]) {
-    k.onkeydown = (o) => { if (o.key === "Enter") dene(); };
-  }
+  /* Gerçek form: parola yöneticileri kaydetmeyi ancak böyle öneriyor,
+     Enter da ayrıca bağlanmak zorunda kalmıyor. */
+  $("#giris-form").onsubmit = (o) => { o.preventDefault(); dene(); };
+
+  await window.Giris.ac();
+  // Dokunmatikte odak vermiyoruz: klavye açılıp ekranın yarısını kapatıyor.
+  if (matchMedia("(pointer: fine)").matches) (hesapVar ? epostaKutu : $("#parola")).focus();
 })();

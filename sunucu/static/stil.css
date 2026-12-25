@@ -1134,11 +1134,6 @@ table.veri td { color: var(--metin-2); }
    başlaması gibi. Kırmızı kadar bağırmıyor, gri kadar da kaybolmuyor. */
 #gunluk .uyari { color: #ffd9a0; }
 
-/* ------------------------------------------------------------------ giriş */
-#giris { display: none; place-items: center; min-height: 100vh; padding: var(--b3); }
-#giris.acik { display: grid; }
-#giris .kart { width: min(360px, 100%); }
-
 /* ---------------------------------------------------------- tarla haritası */
 /* Sahne kabuğun tamamını kaplıyor; tuval de öyle. Ölçüler CSS'ten geliyor,
    tarla.js clientWidth/clientHeight okuyor — sahneyi büyütmek için JS'e

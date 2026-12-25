@@ -3211,7 +3211,9 @@ class TazeStatik(StaticFiles):
     geldiği için onları uzun süre önbellekte tutmak güvenli.
     """
 
-    KUTUPHANE = ("three.min.js", "chart.umd.js")
+    #: Açılış filmi ve giriş arka planları da uzun ömürlü: megabaytlarca ve
+    #: adreslerinde `?v=` sürümü var (giris.js, giris.css).
+    KUTUPHANE = ("three.min.js", "chart.umd.js", ".mp4", ".jpg")
 
     def file_response(self, *args, **kwargs):  # type: ignore[override]
         yanit = super().file_response(*args, **kwargs)

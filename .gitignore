@@ -50,3 +50,12 @@ _mesaj.txt
 
 # Kalibrasyon HMI kendi sanal ortamini kuruyor
 tepe_kalibrasyon/.ortam/
+
+# Acilis filminin ara kareleri: yuzlerce MB, betiklerden yeniden uretiliyor.
+acilis_filmi/final/
+acilis_filmi/taslak/
+acilis_filmi/kurgu/
+acilis_filmi/kareler/
+acilis_filmi/final_sahne.py
+acilis_filmi/*.png
+acilis_filmi/*.mp4
