@@ -296,7 +296,21 @@ async function hesapGiris(eposta, parola) {
     try { mesaj = (await yanit.json()).detail || mesaj; } catch { /* boş */ }
     return { ok: false, mesaj };
   }
-  return { ok: await panelBasla(), mesaj: "Panel açılamadı" };
+  if (await panelBasla()) return { ok: true };
+  return { ok: false, mesaj: await acilmamaSebebi() };
+}
+
+/* Parola DOĞRU ama panel açılmadı. "Panel açılamadı" tek başına yanlış yere
+ * baktırıyordu; en sık sebep çerezin geri gelmemesi: sunucuda
+ * `KIMLIK_GUVENLI_CEREZ=1` iken tarayıcı oturumu düz http'de göndermiyor. */
+async function acilmamaSebebi() {
+  const { status } = await fetch("/api/durum");
+  if (status !== 401) return `Giriş doğru, ama sunucu paneli açamadı (hata ${status}).`;
+  if (location.protocol === "http:")
+    return "Giriş bilgileri doğru, ama bu adres güvenli bağlantı kullanmıyor. "
+      + "Panele https://panel.filizrobot.com adresinden girin.";
+  return "Giriş bilgileri doğru, ama tarayıcı oturum çerezini saklamadı. "
+    + "Bu site için çerezlere izin verip yeniden deneyin.";
 }
 
 /* ESKİ TEK PAROLA. Hiç hesap açılmamış makinede duruyor. */
@@ -313,6 +327,14 @@ async function girisDene(jeton) {
 }
 
 (async function ilkAcilis() {
+  /* Alan adına düz http ile gelen güvenli adrese geçiyor: hem parola açık
+     gitmesin hem oturum çerezi (Secure) çalışsın. Yerel IP'ye dokunulmuyor,
+     orada https yok. */
+  if (location.protocol === "http:" && /(^|\.)filizrobot\.com$/.test(location.hostname)) {
+    location.replace("https:" + location.href.slice(5));
+    return;
+  }
+
   /* Önce jetonsuz deniyoruz: oturum çerezi varsa ya da parola hiç
      kurulmamışsa giriş kutusunu hiç göstermeden açılıyor. */
   if (await panelBasla()) return;
