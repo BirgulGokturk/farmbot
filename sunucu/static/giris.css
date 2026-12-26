@@ -13,6 +13,7 @@
   background: #101110; color: #fff;
 }
 #giris.acik { display: grid; }
+#giris.film { overflow: hidden; }
 #giris.kapaniyor { opacity: 0; pointer-events: none; transition: opacity .6s ease; }
 
 .giris-zemin, #giris-film, .giris-perde { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -82,7 +83,7 @@
 @media (max-aspect-ratio: 1/1) {
   .giris-zemin { background-image: url("/statik/acilis/giris-dikey.jpg?v=2"); background-position: 50% 0; }
   .giris-perde { background: linear-gradient(180deg, rgba(12, 13, 12, .12) 25%, rgba(12, 13, 12, .74) 70%); }
-  .giris-icerik { align-self: end; justify-self: center; margin: 38vh 24px calc(24px + env(safe-area-inset-bottom)); }
+  .giris-icerik { align-self: end; justify-self: center; margin: 24vh 24px calc(20px + env(safe-area-inset-bottom)); }
   .giris-slogan { margin: 8px 0 18px; }
   /* Filmde yazı koyu toprağın üstünde; form gelirken yerine çıkıyor. */
   #giris.film .giris-marka { transform: translateY(16vh); }
