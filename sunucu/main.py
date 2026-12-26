@@ -477,12 +477,30 @@ async def ws_panel(ws: WebSocket, jeton: str = Query(default="")):
     # HTTP isteklerini sarıyor; buradaki çerezi kendimiz okumak zorundayız.
     # Atlandığında panel açılıyor ama canlı akış kuruluyordu: ekranda
     # "Sunucu bağlantısı yok" yazıp sebebi görünmüyordu.
-    if kimlik.oturum_coz(ws.cookies.get(kimlik.CEREZ_ADI, "")) is None \
-            and not _eski_jeton_gecerli(jeton):
+    def oturum() -> dict[str, Any] | None:
+        return kimlik.oturum_coz(ws.cookies.get(kimlik.CEREZ_ADI, ""))
+
+    def girisli() -> bool:
+        return oturum() is not None or _eski_jeton_gecerli(jeton)
+
+    # Önce kabul, sonra kapatma: el sıkışmadan önce kapatılınca tarayıcı
+    # 4401'i değil 1006 görüyor ve "oturum bitti"yi bağlantı kopmasından
+    # ayıramıyordu.
+    await ws.accept()
+    if not girisli():
         await ws.close(code=4401, reason="Giris gerekli")
         return
 
-    await ws.accept()
+    async def bekci() -> None:
+        """Oturum kapatılınca AÇIK SOKET de kapansın. Yalnız el sıkışmada
+        bakılsaydı, uzaktan çıkışı verilen bir cihaz akışı izlemeyi sürdürürdü."""
+        while True:
+            await asyncio.sleep(20)
+            if not girisli():
+                await ws.close(code=4401, reason="Oturum kapandi")
+                return
+
+    nobet = asyncio.create_task(bekci())
     merkez.paneller.add(ws)
     await ws.send_text(json.dumps(merkez.anlik_goruntu(), ensure_ascii=False))
     try:
@@ -498,6 +516,14 @@ async def ws_panel(ws: WebSocket, jeton: str = Query(default="")):
                 continue
             if mesaj.get("tip") == "jog" and merkez.ajan is not None:
                 ad = "jog_dur" if mesaj.get("hepsi_dur") else "jog"
+                # ROL BURADA DA SORULUYOR: REST'teki denetim bu yolu
+                # görmüyordu, izleyici basılı tutarak eksen sürebiliyordu.
+                # Durdurma ve düğmeyi bırakma herkese açık.
+                if ad == "jog" and mesaj.get("basili"):
+                    kul = oturum()
+                    if (kul is None and not _eski_jeton_gecerli(jeton)) or \
+                            (kul is not None and not kimlik.yetkili_mi(kul, "operator")):
+                        continue
                 try:
                     await merkez.komut_yolla(ad, {
                         "eksen": mesaj.get("eksen"),
@@ -511,6 +537,7 @@ async def ws_panel(ws: WebSocket, jeton: str = Query(default="")):
     except Exception:
         logger.exception("Panel soketinde hata")
     finally:
+        nobet.cancel()
         merkez.paneller.discard(ws)
 
 
@@ -538,7 +565,19 @@ async def _oturum_ara_katmani(istek: Request, sonraki):
     sorusunu uçlar soruyor. İkisini karıştırmak, bir ucu eklemeyi unutunca
     sessizce açık bırakmak olurdu."""
     _istek_kullanici.set(kimlik.oturum_coz(istek.cookies.get(kimlik.CEREZ_ADI, "")))
-    return await sonraki(istek)
+    yanit = await sonraki(istek)
+    # Panel başka bir sitenin içine gömülemesin: görünmez bir çerçeveyle
+    # kullanıcıya fark ettirmeden "Sür" düğmesine bastırılabilirdi.
+    yanit.headers["X-Frame-Options"] = "DENY"
+    yanit.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
+    yanit.headers["X-Content-Type-Options"] = "nosniff"
+    yanit.headers["Referrer-Policy"] = "same-origin"
+    if os.environ.get("KIMLIK_GUVENLI_CEREZ") == "1":
+        # Tarayıcı bu başlığı düz http'de zaten yok sayıyor.
+        yanit.headers["Strict-Transport-Security"] = "max-age=15552000"
+    if istek.url.path.startswith("/api/kimlik"):
+        yanit.headers["Cache-Control"] = "no-store"
+    return yanit
 
 
 def _parola_dogrula(jeton: str) -> None:

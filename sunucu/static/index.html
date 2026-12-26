@@ -53,6 +53,7 @@
     </div>
     <form class="giris-kart" id="giris-form" novalidate>
       <h3 id="giris-baslik">Panel girişi</h3>
+      <p class="giris-not" id="giris-bilgi" role="status"></p>
       <label class="giris-alan" id="eposta-alan">E-posta
         <input type="email" id="eposta" autocomplete="username" autocapitalize="none" spellcheck="false">
       </label>
@@ -62,8 +63,37 @@
           <button type="button" id="giris-goster" aria-pressed="false" aria-label="Parolayı göster">Göster</button>
         </span>
       </label>
-      <span id="giris-hata" role="alert"></span>
-      <button type="submit" id="giris-dugme">Giriş yap</button>
+      <div class="giris-satir" id="hatirla-satir">
+        <label class="giris-hatirla"><input type="checkbox" id="hatirla"> Beni hatırla</label>
+        <button type="button" class="giris-bag" id="d-unuttum">Parolamı unuttum</button>
+      </div>
+      <span id="giris-hata" class="giris-hata" role="alert"></span>
+      <button type="submit" class="giris-ana" id="giris-dugme">Giriş yap</button>
+    </form>
+    <form class="giris-kart gizli" id="unuttum-form" novalidate>
+      <h3>Parolamı unuttum</h3>
+      <p class="giris-not" id="unuttum-not" role="status"></p>
+      <div class="giris-alt" id="unuttum-alanlar">
+        <label class="giris-alan">E-posta
+          <input type="email" id="unuttum-eposta" autocomplete="username" autocapitalize="none" spellcheck="false">
+        </label>
+        <span id="unuttum-hata" class="giris-hata" role="alert"></span>
+        <button type="submit" class="giris-ana">Bağlantı gönder</button>
+      </div>
+      <button type="button" class="giris-bag d-girise-don">Girişe dön</button>
+    </form>
+    <form class="giris-kart gizli" id="sifirla-form" novalidate>
+      <h3>Yeni parola belirleyin</h3>
+      <p class="giris-not">En az 12 karakter. Kaydedince bütün cihazlardaki oturumlar kapanır.</p>
+      <label class="giris-alan">Yeni parola
+        <input type="password" id="sifirla-parola" autocomplete="new-password">
+      </label>
+      <label class="giris-alan">Yeni parola, tekrar
+        <input type="password" id="sifirla-tekrar" autocomplete="new-password">
+      </label>
+      <span id="sifirla-hata" class="giris-hata" role="alert"></span>
+      <button type="submit" class="giris-ana">Parolayı kaydet</button>
+      <button type="button" class="giris-bag d-girise-don">Vazgeç</button>
     </form>
     <button type="button" class="giris-ince" id="giris-izle">Filmi izle</button>
   </div>
@@ -1167,6 +1197,8 @@
          Günlük iş YASAK BÖLGELER — bahçe değişince güncelleniyor. Kalanı
          kurulum işi: bir kez yapılıp bırakılıyor, o yüzden katlı. -->
     <section class="sayfa" id="sayfa-ayarlar">
+      <!-- Hesap, oturumlar, parola: hesap.js kuruyor -->
+      <div id="hesap-bolum"></div>
 
       <section class="bolum" id="bolum-bolge">
         <div class="bolum-ust">
@@ -1949,8 +1981,10 @@
 <script src="/statik/panel-kamera-ayar.js"></script>
 <script src="/statik/panel-grafik.js"></script>
 <script src="/statik/panel-makine.js"></script>
-<script src="/statik/panel-olaylar.js"></script>
 <script src="/statik/giris.js"></script>
+<!-- Bölümünü panel-olaylar.js katlanır yapıyor, ondan önce kurulmalı -->
+<script src="/statik/hesap.js"></script>
+<script src="/statik/panel-olaylar.js"></script>
 <script src="/statik/app.js"></script>
 <script src="/statik/isik.js"></script>
 <script src="/statik/leke.js"></script>

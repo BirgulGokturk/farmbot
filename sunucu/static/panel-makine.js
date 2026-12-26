@@ -331,7 +331,10 @@ function wsBagla() {
     else if (m.tip === "gunluk") gunluk(m.metin, m.seviye === "hata" ? "hata" : "");
   };
 
-  ws.onclose = () => {
+  ws.onclose = (o) => {
+    // 4401: oturum bitti ya da başka cihazdan kapatıldı. Yeniden bağlanmayı
+    // sonsuza dek denemek yerine giriş ekranına dönülüyor.
+    if (o.code === 4401) { jogDurdur(); location.reload(); return; }
     // Soket kapandıysa "bırak" paketi gidemez; düğmeyi görsel olarak da
     // bırakıyoruz. Eksen zaten ajanın kira bekçisiyle 1,2 sn'de duruyor.
     jogDurdur();

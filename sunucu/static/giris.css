@@ -61,14 +61,12 @@
   position: absolute; right: 4px; top: 4px; height: 38px; padding: 0 12px;
   font: inherit; font-size: 13px; color: rgba(255, 255, 255, .85); background: none; border: 0; border-radius: 8px; cursor: pointer;
 }
-#giris-dugme {
+.giris-ana {
   height: 48px; margin-top: 2px; font: inherit; font-size: 16px; font-weight: 600;
   color: #141513; background: #f4f3ee; border: 0; border-radius: 10px; cursor: pointer; transition: background .15s;
 }
-#giris-dugme:hover { background: #fff; }
-#giris-dugme:disabled { opacity: .65; cursor: progress; }
-#giris-hata { font-size: 14px; line-height: 1.4; color: #ffb9b0; }
-#giris-hata:empty { display: none; }
+.giris-ana:hover { background: #fff; }
+.giris-ana:disabled { opacity: .65; cursor: progress; }
 
 .giris-ince {
   font: inherit; font-size: 14px; color: #fff; cursor: pointer;
@@ -97,3 +95,29 @@
 @media (prefers-reduced-motion: reduce) {
   #giris, #giris * { transition: none !important; }
 }
+
+/* ------------------------------------------ beni hatırla, unuttum, sıfırla */
+.giris-satir { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.giris-hatirla { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; cursor: pointer; }
+.giris-hatirla input { width: 18px; height: 18px; margin: 0; accent-color: #f4f3ee; }
+.giris-bag {
+  font: inherit; font-size: 14px; color: #fff; background: none; border: 0; padding: 0; min-height: 32px;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-align: left;
+}
+.giris-not { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .88); }
+#giris-bilgi:empty { display: none; }
+.giris-alt { display: grid; gap: 14px; }
+.giris-hata { font-size: 14px; line-height: 1.4; color: #ffb9b0; }
+.giris-hata:empty { display: none; }
+#giris .giris-kart.gizli { display: none; }
+
+/* -------------------------------------------------------- Ayarlar › Hesap */
+.hs-icerik { display: grid; gap: 20px; justify-items: start; }
+.hs-icerik > * { width: 100%; } .hs-icerik > button { width: auto; }
+.hs-baslik { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--metin); }
+.hs-form { display: grid; gap: 10px; justify-items: start; }
+.hs-form .alan { width: min(100%, 340px); } .hs-form .alan input { width: 100%; }
+.hs-form p, .hs-form h4 { margin-block: 0; }
+.hs-liste { list-style: none; margin: 0 0 10px; padding: 0; }
+.hs-liste li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--cizgi, #2e302c); }
+.hs-sonuc { color: var(--iyi, #4caf50); } .hs-sonuc:empty, #hs-hata:empty { display: none; }

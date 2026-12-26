@@ -234,6 +234,7 @@ async function basla() {
      saniyeler sürebiliyor ya da hata verebiliyor; durdurma düğmesinin üstü
      o sırada örtülü kalmasın. */
   if (window.Giris) window.Giris.kapat();
+  if (window.Hesap) window.Hesap.yukle();
   surumYaz();
   // Grafik kurulumu patlarsa (kütüphane yüklenmediyse) kontrol sayfası yine
   // çalışsın: makineyi durdurabilmek, grafik görebilmekten önce gelir.
@@ -285,11 +286,11 @@ async function panelBasla() {
  * veriyor, tarayıcı onu kendiliğinden gönderiyor. Koddaki eski `jeton`
  * parametreleri zararsız kalıntı — sunucu yok sayıyor ve geçiş bitince
  * temizlenecekler. */
-async function hesapGiris(eposta, parola) {
+async function hesapGiris(eposta, parola, hatirla) {
   const yanit = await fetch("/api/kimlik/giris", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ eposta, parola }),
+    body: JSON.stringify({ eposta, parola, hatirla }),
   });
   if (!yanit.ok) {
     let mesaj = "E-posta ya da parola hatalı";
@@ -337,20 +338,21 @@ async function girisDene(jeton) {
 
   /* Önce jetonsuz deniyoruz: oturum çerezi varsa ya da parola hiç
      kurulmamışsa giriş kutusunu hiç göstermeden açılıyor. */
-  if (await panelBasla()) return;
+  // Sıfırlama bağlantısıyla gelen, oturumu açık olsa da o ekranı görmeli.
+  const sifirlama = await window.Hesap.sifirlamaVarsa();
+  if (!sifirlama && await panelBasla()) return;
 
   /* Eski jeton kayıtlıysa onu da bir deneyelim — hesap açılmamış
      makinede kullanıcıyı boşuna parola yazdırmayalım. */
-  if (S.jeton && await girisDene(S.jeton)) return;
+  if (!sifirlama && S.jeton && await girisDene(S.jeton)) return;
 
   /* Hesap düzeni kurulmuş mu? Kurulmuşsa e-posta istiyoruz. */
-  let hesapVar = true;
-  try {
-    hesapVar = (await (await fetch("/api/kimlik/ben")).json()).hesap_var;
-  } catch { /* uç yoksa eski akış */ hesapVar = false; }
+  let ben = { hesap_var: false };
+  try { ben = await (await fetch("/api/kimlik/ben")).json(); } catch { /* uç yoksa eski akış */ }
+  const hesapVar = ben.hesap_var;
+  window.Hesap.ayarla(ben);
 
   const epostaKutu = $("#eposta"), dugme = $("#giris-dugme");
-  $("#eposta-alan").classList.toggle("gizli", !hesapVar);
   $("#giris-baslik").textContent = hesapVar ? "Panel girişi" : "Panel parolası";
 
   const dene = async () => {
@@ -361,7 +363,7 @@ async function girisDene(jeton) {
     dugme.textContent = "Açılıyor…";
     try {
       const s = hesapVar
-        ? await hesapGiris(epostaKutu.value.trim(), $("#parola").value)
+        ? await hesapGiris(epostaKutu.value.trim(), $("#parola").value, $("#hatirla").checked)
         : { ok: await girisDene($("#parola").value), mesaj: "Parola hatalı" };
       if (s.ok) window.Giris.kapat();
       else hata.textContent = s.mesaj;
@@ -377,7 +379,8 @@ async function girisDene(jeton) {
      Enter da ayrıca bağlanmak zorunda kalmıyor. */
   $("#giris-form").onsubmit = (o) => { o.preventDefault(); dene(); };
 
-  await window.Giris.ac();
+  await window.Giris.ac(sifirlama);
+  if (sifirlama) return;                         // odağı o ekran yönetiyor
   // Dokunmatikte odak vermiyoruz: klavye açılıp ekranın yarısını kapatıyor.
   if (matchMedia("(pointer: fine)").matches) (hesapVar ? epostaKutu : $("#parola")).focus();
 })();

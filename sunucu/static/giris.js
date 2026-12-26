@@ -89,12 +89,12 @@
     });
   }
 
-  async function ac() {
+  async function ac(filmsiz) {
     const kok = $("#giris");
     kok.classList.remove("kapaniyor");
     kok.classList.add("acik");
-    $("#giris-izle").classList.toggle("gizli", !filmYolu());
-    if (oynasinMi()) await oynat();
+    $("#giris-izle").classList.toggle("gizli", !!filmsiz || !filmYolu());
+    if (!filmsiz && oynasinMi()) await oynat();
   }
 
   function kapat() {
@@ -113,5 +113,5 @@
     o.currentTarget.setAttribute("aria-pressed", String(acik));
   };
 
-  window.Giris = { ac, kapat };
+  window.Giris = { ac, kapat, filmVar: () => !!filmYolu() };
 })();
