@@ -342,7 +342,21 @@ app = FastAPI(title="Farmbot", lifespan=yasam)
 # %70 civari sikisiyor: 1,15 MB toplam yuk ~320 KB'a duser. Seviye 6,
 # 9 ile neredeyse ayni orani cok daha az islemciyle veriyor — Pi'de
 # bu fark onemli.
-app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)
+#
+# VIDEO VE FOTOGRAF HARIC. Zaten sikisiklar; ustune gzip, Content-Length'i
+# siliyor ve tunelde parcali okuma (Range -> 206) kayboluyordu. iPhone
+# 206 almadan video oynatmiyor: acilis filmi telefonda hic baslamadi.
+class MetinSikistirma(GZipMiddleware):
+    HARIC = (".mp4", ".jpg", ".png", ".woff2")
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["path"].endswith(self.HARIC):
+            await self.app(scope, receive, send)
+            return
+        await super().__call__(scope, receive, send)
+
+
+app.add_middleware(MetinSikistirma, minimum_size=1024, compresslevel=6)
 
 # Baska bir arayuzun (ornegin ayri bir gelistirme sunucusunda calisan
 # farmbot-web) tarayicidan bu API'yi cagirabilmesi icin kokeni tek tek

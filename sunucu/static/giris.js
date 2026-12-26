@@ -16,11 +16,11 @@
   /* Dosya değişince `v` artırılmalı: sunucu bunları bir hafta önbellekte
      tutturuyor (main.py, TazeStatik). Dik ekranın
      ayrı çekimi var: yatay film kırpılınca robot kadrajdan çıkıyor. */
-  const FILM = { yatay: "/statik/acilis/film-yatay.mp4?v=2", dikey: "/statik/acilis/film-dikey.mp4?v=1" };
+  const FILM = { yatay: "/statik/acilis/film-yatay.mp4?v=3", dikey: "/statik/acilis/film-dikey.mp4?v=2" };
   const GORULDU = "filiz_film_1";
   // Filmin kendi saniyeleri: damla yaprağa 6,0'da değiyor.
   const MARKA_SN = 5.9, FORM_SN = 6.55;
-  const BASLAMA_MS = 2500, TAKILMA_MS = 1500;
+  const BASLAMA_MS = 4000, TAKILMA_MS = 1500;
 
   const $ = (s) => document.querySelector(s);
   let bitir = null;
@@ -75,10 +75,18 @@
       };
 
       kok.classList.add("film");
-      film.onerror = () => bitir && bitir();
+      film.onerror = () => {
+        // Sessiz geçilince "telefonda film yok"un sebebi bulunamıyordu.
+        console.warn("Açılış filmi oynatılamadı:", film.error && film.error.message);
+        if (bitir) bitir();
+      };
       film.src = filmYolu();
       const s = film.play();
-      if (s) s.catch(() => bitir && bitir());     // otomatik oynatma engelli
+      if (s) s.catch((h) => {                     // ör. iPhone düşük güç modu
+        if (!bitir) return;
+        console.warn("Açılış filmi başlatılamadı:", h.name);
+        bitir();
+      });
       // Yeniden izlemeyi başlatan tıklama aynı anda filmi geçmesin.
       setTimeout(() => {
         if (!bitir) return;
