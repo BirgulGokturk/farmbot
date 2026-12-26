@@ -61,3 +61,6 @@ acilis_filmi/kareler/
 acilis_filmi/final_sahne.py
 acilis_filmi/*.png
 acilis_filmi/*.mp4
+
+# E-posta bildirimleri: adres ve hangi haberin verildigi makineye ozel.
+sunucu/bildirim.json

@@ -34,6 +34,7 @@ from fastapi.staticfiles import StaticFiles
 
 import arsiv
 import bahce
+import bildirim
 import baslar
 import bitki
 import depo
@@ -313,6 +314,8 @@ async def yasam(app: FastAPI):
                 # oraya attırıyor.
                 asyncio.create_task(leke.olcum_dongusu(merkez.durum)),
                 asyncio.create_task(_arsiv_dongusu()),
+                asyncio.create_task(bildirim.dongu(
+                    _bahce_veri, lambda: (merkez.durum(), merkez.son_olcum))),
                 # Zamanlanmis gorevler DURMUS baslıyor (bkz. zamanli.py):
                 # dongu doner ama hicbir gorev "calisiyor" degildir.
                 asyncio.create_task(zamanli.dongu(
@@ -4428,6 +4431,7 @@ async def _zamanli_yayinla() -> None:
 
 app.include_router(kimlik.yonlendirici_kur())
 app.include_router(zamanli.yonlendirici_kur(_parola_dogrula))
+app.include_router(bildirim.yonlendirici_kur(_parola_dogrula, _rol_dogrula))
 app.include_router(rapor.yonlendirici_kur(
     _parola_dogrula, _bahce_veri, lambda: (merkez.durum(), merkez.son_olcum)))
 

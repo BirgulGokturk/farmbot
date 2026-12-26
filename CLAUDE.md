@@ -33,6 +33,9 @@ AI HAT'i ve iki kamerası var. Panel `http://<pi>:8000` adresinde.
 | Sulama, ekim, dikim alanları | `sunucu/sulama.py`, `ekim.py`, `dikim.py` |
 | Bitki kartının ek verisi, olay defteri | `sunucu/bitki.py` |
 | Zamanlanmış görevler (aralıklı iş) | `sunucu/zamanli.py` |
+| Hesap, oturum, parola sıfırlama | `sunucu/kimlik.py`, `sunucu/static/hesap.js` |
+| E-posta gönderimi ve bahçe bildirimleri | `sunucu/posta.py`, `bildirim.py`, `static/bildirim.js` |
+| Giriş ekranı ve açılış filmi | `sunucu/static/giris.js`, `giris.css`; render: `acilis_filmi/` |
 | Panel açılışı, `window.Panel` köprüsü, kalibrasyon tablosu | `sunucu/static/app.js` |
 | Panel ortak yardımcıları (`S`, `$`, `komutGonder`, `gunluk`) | `sunucu/static/panel-cekirdek.js` |
 | Yatak düzeni: noktalar, tepsi, ızgara, bölge, dikim | `sunucu/static/panel-yatak.js` |

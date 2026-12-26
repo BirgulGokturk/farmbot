@@ -28,11 +28,13 @@ sudo systemctl restart farmbot-sunucu
 cd ~/farmbot/sunucu && set -a && . ./ortam && set +a && .venv/bin/python kimlik.py posta-dene SIZIN@ADRESINIZ
 ```
 
-## 4. Kurtarma adresini yaz — ÖNEMLİ
+## 4. Adresler
 
-`filizrobot.com` e-posta alamıyor (MX kaydı yok). Giriş adresi orada olan
-hesaba sıfırlama bağlantısı ULAŞMAZ. Panelde **Ayarlar → Hesap → Kurtarma
-e-postası** alanına okuyabildiğiniz bir adres yazın. Panele giremiyorsanız:
+`birgul@filizrobot.com` Cloudflare Email Routing ile Gmail'e yönleniyor
+(26 Aralık 2026). Yönlendirme bozulursa sıfırlama bağlantısı da gelmez; o
+yüzden **Ayarlar → Hesap → Kurtarma e-postası** alanına doğrudan Gmail
+adresini yazın. Bahçe haberlerinin adresi ayrı: **Ayarlar → E-posta
+bildirimleri**. Panele giremiyorsanız kurtarma adresi Pi'den yazılıyor:
 
 ```bash
 cd ~/farmbot/sunucu && set -a && . ./ortam && set +a && .venv/bin/python kimlik.py kurtarma GIRIS@ADRESI KURTARMA@ADRESI

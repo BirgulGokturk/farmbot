@@ -235,6 +235,7 @@ async function basla() {
      o sırada örtülü kalmasın. */
   if (window.Giris) window.Giris.kapat();
   if (window.Hesap) window.Hesap.yukle();
+  if (window.Bildirim) window.Bildirim.yukle();
   surumYaz();
   // Grafik kurulumu patlarsa (kütüphane yüklenmediyse) kontrol sayfası yine
   // çalışsın: makineyi durdurabilmek, grafik görebilmekten önce gelir.
