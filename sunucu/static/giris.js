@@ -16,7 +16,7 @@
   /* Dosya değişince `v` artırılmalı: sunucu bunları bir hafta önbellekte
      tutturuyor (main.py, TazeStatik). `dikey` hazır olana dek boş; boşsa dik
      ekranda film atlanıyor — yatay film kırpılınca robot kadrajdan çıkıyor. */
-  const FILM = { yatay: "/statik/acilis/film-yatay.mp4?v=1", dikey: "" };
+  const FILM = { yatay: "/statik/acilis/film-yatay.mp4?v=2", dikey: "" };
   const GORULDU = "filiz_film_1";
   // Filmin kendi saniyeleri: damla yaprağa 6,0'da değiyor.
   const MARKA_SN = 5.9, FORM_SN = 6.55;

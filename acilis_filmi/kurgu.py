@@ -26,7 +26,7 @@ if "kodla" in sys.argv:
     i = S.render.image_settings
     if hasattr(i, "media_type"): i.media_type = "VIDEO"
     i.file_format = "FFMPEG"; f = S.render.ffmpeg
-    f.format = "MPEG4"; f.codec = "H264"; f.constant_rate_factor = "HIGH"; f.gopsize = 24
+    f.format = "MPEG4"; f.codec = "H264"; f.constant_rate_factor = os.environ.get("KALITE", "HIGH"); f.gopsize = 24
     S.render.use_file_extension = False; S.render.filepath = os.path.join(B, CIKTI)
     bpy.ops.render.render(animation=True)
     # Dizin (moov) dosyanın sonunda kalıyor ve tarayıcı bütün dosya inmeden
