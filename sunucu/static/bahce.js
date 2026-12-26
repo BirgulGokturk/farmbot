@@ -262,17 +262,29 @@ window.Bahce = (function () {
     if (y2 - y1 < 10) { y1 = 0; y2 = 640; }
     return { x1: x1, x2: x2, y1: y1, y2: y2 };
   }
+  /* DİK TELEFON. Sağ sütun yatağın yanındaki çime sığmıyor (393 px'de
+     çim 18 px, sütun en az 144): ölçüm, sepet ve tuşlar bitkilerin
+     üstüne biniyordu. Burada onlar yatağın ALTINDA ayrı bir şeritte. */
+  function dikDar() { return S.en < 620 && S.boy > S.en; }
   function yerlesim() {
     var s = yatakSinir();
     var mmEn = s.x2 - s.x1, mmBoy = s.y2 - s.y1;
     /* Kenar payı: çerçeve tahtası + ray + biraz çim. */
     var pay = Math.max(40, Math.min(S.en, S.boy) * 0.11);
     var ic = { x: pay, y: 10, w: S.en - pay * 2, h: S.boy - 20 };
+    var dar = dikDar();
+    if (dar) {
+      /* Solda askı, altta en az kumanda panosu kadar şerit. 24 px:
+         çerçeve tahtası + ray payı. */
+      ic.x = DAR_SOL + 14; ic.y = 14; ic.w = S.en - ic.x - 24;
+      ic.h = S.boy - 14 - 24 - (SP_ZUST + SP_JOG + 8 + SP_PAY);
+    }
     var k = Math.min(ic.w / mmEn, ic.h / mmBoy);
     G.k = k;
     G.bw = mmEn * k; G.bh = mmBoy * k;
     G.ox = ic.x + (ic.w - G.bw) / 2;
-    G.oy = ic.y + (ic.h - G.bh) / 2;
+    /* Telefonda yukarı yaslı: artan boy alttaki şeride kalsın. */
+    G.oy = dar ? ic.y : ic.y + (ic.h - G.bh) / 2;
     G.kal = Math.max(8, Math.min(26, k * 26));      /* tahta kalınlığı */
     G.ray = Math.max(7, Math.min(16, k * 16));      /* ray genişliği */
     G.s = s;
@@ -2586,6 +2598,7 @@ window.Bahce = (function () {
   /* 12 px: askı tahtası aletin 9 px solundan başlıyor, 8'de tahtanın
      kenarı tuvalin dışında kalıyordu (ölçüldü: -1 px). */
   var ASKI_X = 12;
+  var DAR_SOL = 80;         /* askı tahtası + altındaki yuvarlaklar */
   /* Kart sütunda tabelanın ALTINA giriyor: tabela kendi boyunu keserken
      karta bu kadar yer bırakıyor (başlık + iki satır). */
   var KART_ENAZ = 120;
@@ -2609,6 +2622,7 @@ window.Bahce = (function () {
     S.sensorKutu = null; S.sepet = null; S.durumKutu = null;
     S.jog = null; S.sagSutun = null;
     if (S.boy < 260) return;
+    if (dikDar()) { altSeritKur(); return; }
     var sagBos = S.en - (G.ox + G.bw + G.kal + G.ray + 12);
     var w = kis(Math.min(200, sagBos - 16), SP_JOG + 12, 200);
     var x = S.en - SP_PAY - w;
@@ -2641,6 +2655,34 @@ window.Bahce = (function () {
                   w: 72, h: 80 };
     }
     jogYerlestir(x + w / 2 - SP_JOG / 2, jy);
+  }
+  /** Dik telefonda alt şerit: solda ölçüm, sepet, durum; sağda tuşlar.
+   *  Sığmayınca ne düşeceği sağ sütunla aynı: önce ölçüm, sonra sepet. */
+  function altSeritKur() {
+    var alt = S.boy - SP_PAY, ust = G.oy + G.bh + 16;
+    var jw = SP_JOG + 12, jx = S.en - SP_PAY - jw;
+    var jy = alt - 8 - SP_JOG;
+    S.sagSutun = { x: jx, y: jy - SP_ZUST, w: jw, h: SP_ZUST + SP_JOG + 8 };
+    jogYerlestir(jx + 6, jy);
+    var w = jx - 8 - DAR_SOL;
+    var dy = alt - SP_DURUM;
+    S.durumKutu = { x: DAR_SOL, y: dy, w: w, h: SP_DURUM };
+    var kalan = dy - SP_ARA - ust;
+    if (kalan >= SP_SEPET) {
+      dy -= SP_ARA + SP_SEPET; kalan -= SP_SEPET + SP_ARA;
+      S.sepet = { x: DAR_SOL + w / 2 - 36, y: dy, w: 72, h: 80 };
+    }
+    if (kalan >= SP_OLCUM_ENAZ) {
+      var h = Math.min(110, kalan);   /* üç satır; artan yer sepetin kulpuna */
+      S.sensorKutu = { x: DAR_SOL, y: ust, w: w, h: h };
+    }
+  }
+  /** Yazıyı verilen genişliğe kısaltır. Harf sayısıyla kesmek dar
+   *  tabelada tutmuyordu: aynı 34 harf telefonda kutudan taşıyordu. */
+  function sigdir(c, m, w) {
+    if (c.measureText(m).width <= w) return m;
+    while (m.length > 1 && c.measureText(m + "…").width > w) m = m.slice(0, -1);
+    return m + "…";
   }
   /** Tuş yerleri — panelin verdiği köşeden. */
   function jogYerlestir(x, y) {
@@ -2747,7 +2789,7 @@ window.Bahce = (function () {
       c.font = "italic 11px system-ui,sans-serif";
       c.fillStyle = S.olcumHata ? "#ffb9a6" : "rgba(243,227,198,.8)";
       var m = S.olcumHata || "ölçüm paketi gelmedi";
-      c.fillText(m.length > 30 ? m.slice(0, 29) + "…" : m, kt.x + 12, yy);
+      c.fillText(sigdir(c, m, kt.w - 24), kt.x + 12, yy);
     }
     /* SATIR SAYISI KUTUNUN BOYUNDAN ÇIKIYOR: panel kısaldığında dört
        satır çizilip alttaki bölümün üstüne binmesin. */
@@ -2756,7 +2798,12 @@ window.Bahce = (function () {
       c.font = "11px system-ui,sans-serif";
       c.fillStyle = "rgba(243,227,198,.85)";
       c.fillText(r.ad, kt.x + 12, yy);
+      var adEn = c.measureText(r.ad).width;
       c.font = "600 12px ui-monospace,monospace";
+      /* "Son sulama" ile "3 gün önce" dar tabelada iç içe giriyordu. */
+      if (adEn + 6 + c.measureText(r.deger).width > kt.w - 24) {
+        c.font = "600 11px system-ui,sans-serif";
+      }
       c.fillStyle = "#f3e3c6";
       c.textAlign = "right";
       c.fillText(r.deger, kt.x + kt.w - 12, yy);
@@ -2863,7 +2910,7 @@ window.Bahce = (function () {
     /* Kısa cümle: tabela ~190 px ve 10 punto ile ~34 karakter alıyor.
        Uzun hâli ("hepsini home'a gönderir") kesiliyordu. */
     var alt = kilit || "basılı tut · ⌂ = hepsi home'a";
-    if (alt.length > 34) alt = alt.slice(0, 33) + "…";
+    alt = sigdir(c, alt, kt.w - 20);
     c.fillText(alt, kt.x + 12, kt.y + (tYazi ? 49 : 37));
     c.restore();
   }
@@ -3833,7 +3880,8 @@ window.Bahce = (function () {
       c.font = "600 10px system-ui,sans-serif"; c.textAlign = "center";
       c.fillStyle = "#e07f6a";
       c.fillText("aletler kilitli", s0.x + s0.w / 2, s0.y - 32);
-      c.fillText("makine bağlı değil", s0.x + s0.w / 2, s0.y - 44);
+      /* Telefonda sol kenardan taşıyor; aynı cümle durum tabelasında var. */
+      if (!dikDar()) c.fillText("makine bağlı değil", s0.x + s0.w / 2, s0.y - 44);
       c.restore();
     }
     /* Sepet sağ panelde çiziliyor; askı yalnız sol sütunu çiziyor. */
@@ -5921,6 +5969,12 @@ window.Bahce = (function () {
       var sagK = document.querySelector(".ust-sag");
       if (sagK && window.ResizeObserver) {
         new ResizeObserver(function () { sagPayOlc(); }).observe(sagK);
+        /* Tuval de kendi kabına bakıyor: alt şerit ya da not satırı
+           kapanınca pencere boyu değişmiyor, `resize` gelmiyor ve
+           tuvalin altında siyah boşluk kalıyordu. */
+        new ResizeObserver(function () {
+          if (S.acik) { olcuKur(); isteKare(); }
+        }).observe($("#bh-tuval"));
       }
     } catch (h) { /* gözlemci yoksa `resize` ve `ustYaz` yolu duruyor */ }
     carkKur();

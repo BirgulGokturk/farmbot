@@ -146,7 +146,25 @@ Tarla.katman({
         g.beginPath(); g.arc(64, 62, 60, 0, Math.PI * 2); g.fill();
         g.font = this.simgeFont(72);
         g.textAlign = "center"; g.textBaseline = "middle";
+        /* DÜZ RENK ŞART. Dolgu yukarıdaki gradyanda kalınca Safari
+         * yazıyı gradyanla maskeliyor ve renkli emojiyi çizmiyor:
+         * telefonda yalnız koyu daire kalıyordu. Chrome emojide dolguyu
+         * yok saydığı için masaüstünde hiç görünmedi. */
+        g.fillStyle = "#ffffff";
         g.fillText(anahtar, 64, 68);
+        /* ÇİZİLDİĞİ ÖLÇÜLÜYOR. Yalnız koyu daire kaldıysa (parlak piksel
+         * yok) sebep sahneden okunmuyor; günlüğe düşsün. */
+        const p = g.getImageData(32, 32, 64, 64).data;
+        let parlak = 0;
+        for (let i = 0; i < p.length; i += 4) {
+          if (Math.max(p[i], p[i + 1], p[i + 2]) > 70 && p[i + 3] > 100) parlak++;
+        }
+        if (parlak < 40 && !this._simgeUyari) {
+          this._simgeUyari = true;
+          if (window.Panel && window.Panel.gunluk) {
+            window.Panel.gunluk(`3B bitki simgesi çizilemedi: ${anahtar} (${parlak} piksel)`, "hata");
+          }
+        }
       };
       ciz();
       const doku = new THREE.CanvasTexture(c);

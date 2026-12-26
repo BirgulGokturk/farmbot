@@ -124,6 +124,9 @@ body.bahce-acik:not(.bh-menu) .bh-ust { padding-right: var(--bh-sag-pay, 310px);
 }
 .bh-cark:hover { color: var(--metin); border-color: var(--metin-3); }
 .bh-cark:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+/* Yalnız Bahçe'de işe yarıyor; öteki sekmelerde telefonun üst şeridinde
+   "Aç" ve bağlantı ışıklarını sıkıştırıyordu. */
+body:not(.bahce-acik) .bh-cark { display: none; }
 body.bh-menu .bh-cark { color: var(--metin); border-color: var(--metin-3); }
 
 /* ------------------------------------------------------- üst şerit sade
@@ -331,6 +334,13 @@ body.bahce-acik .bh-orta { flex: 1 1 auto; }
 @media (max-width: 720px) {
   .bh-ust { flex-wrap: wrap; }
   .bh-orta { order: -1; flex-basis: 100%; }
+  /* Telefonda şerit TEK SATIR: iş metni zaten gizli, boş kabı ile
+     "hazır" yazısı zili ikinci satıra itiyordu. Işığın rengi kalıyor,
+     sebep yön tuşlarının yanındaki tabelada yazılı. */
+  body.bahce-acik .bh-orta { display: none; }
+  body.bahce-acik .bh-ust { flex-wrap: nowrap; }
+  body.bahce-acik .bh-makine { font-size: 0; gap: 0; }
+  body.bahce-acik .bh-zil { margin-left: 0; flex: 0 0 auto; }
   .bh-a-dugme { margin-left: 0; }
 }
 @media (max-height: 520px) {
